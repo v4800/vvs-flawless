@@ -1,7 +1,6 @@
 <script setup>
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { animate, createTimeline, stagger } from 'animejs';
+import { computed, onBeforeUnmount, ref } from 'vue';
 
 import VvsNavigation from '@/components/VvsNavigation.vue';
 import StockBadge from '@/components/StockBadge.vue';
@@ -82,7 +81,6 @@ const modelError = ref(false);
 const modelRequested = ref(false);
 
 let modelViewerElement = null;
-let revealObserver = null;
 
 const mountModelViewer = async () => {
     try {
@@ -208,205 +206,7 @@ const requestModelViewer = () => {
     mountModelViewer();
 };
 
-/*
-|--------------------------------------------------------------------------
-| ANIMATIONS
-|--------------------------------------------------------------------------
-*/
-
-onMounted(() => {
-    const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (prefersReducedMotion) {
-        document
-            .querySelectorAll('.hero-animate, .hero-watch, .reveal-on-scroll')
-            .forEach((element) => {
-                element.style.opacity = '1';
-                element.style.transform = 'none';
-            });
-
-        return;
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | ENTRÉE CINÉMATIQUE DU HERO
-    |--------------------------------------------------------------------------
-    */
-
-    const heroTimeline = createTimeline({
-        defaults: {
-            ease: 'outExpo',
-        },
-    });
-
-    heroTimeline
-        .add('.site-header', {
-            opacity: [0, 1],
-            y: [-18, 0],
-            duration: 700,
-        })
-        .add(
-            '.hero-animate',
-            {
-                opacity: [0, 1],
-                y: [34, 0],
-                duration: 900,
-                delay: stagger(90),
-            },
-            '-=420',
-        )
-        .add(
-            '.hero-watch',
-            {
-                opacity: [0, 1],
-                x: [85, 0],
-                scale: [0.86, 1],
-                duration: 1450,
-            },
-            '-=900',
-        )
-        .add(
-            '.hero-badge',
-            {
-                opacity: [0, 1],
-                x: [25, 0],
-                scale: [0.92, 1],
-                duration: 750,
-            },
-            '-=650',
-        );
-
-    /*
-    |--------------------------------------------------------------------------
-    | REFLET TITRE
-    |--------------------------------------------------------------------------
-    */
-
-    animate('.brand-shine', {
-        x: ['0%', '560%'],
-        opacity: [0, 0.9, 0],
-        duration: 1800,
-        delay: 900,
-        loop: true,
-        loopDelay: 2600,
-        ease: 'inOutQuad',
-    });
-
-    /*
-    |--------------------------------------------------------------------------
-    | ÉCLATS
-    |--------------------------------------------------------------------------
-    */
-
-    animate('.bling-sparkle', {
-        opacity: [0.08, 1, 0.08],
-
-        scale: [0.35, 1.55, 0.35],
-
-        rotate: [0, 45, 90],
-
-        duration: 1450,
-
-        delay: stagger(230),
-
-        loop: true,
-
-        loopDelay: 350,
-
-        ease: 'inOutQuad',
-    });
-
-    /*
-    |--------------------------------------------------------------------------
-    | HALOS
-    |--------------------------------------------------------------------------
-    */
-
-    animate('.hero-orb', {
-        opacity: [0.35, 0.75],
-
-        scale: [0.92, 1.08],
-
-        duration: 3800,
-
-        loop: true,
-
-        alternate: true,
-
-        ease: 'inOutQuad',
-    });
-
-    /*
-    |--------------------------------------------------------------------------
-    | APPARITION DES SECTIONS
-    |--------------------------------------------------------------------------
-    */
-
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
-
-    revealElements.forEach((element) => {
-        element.style.opacity = '0';
-    });
-
-    revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) {
-                    return;
-                }
-
-                const element = entry.target;
-
-                const isCard = element.classList.contains('watch-card');
-
-                animate(element, {
-                    opacity: [0, 1],
-
-                    y: [
-                        isCard ? 42 : 30,
-
-                        0,
-                    ],
-
-                    scale: [
-                        isCard ? 0.96 : 0.985,
-
-                        1,
-                    ],
-
-                    duration: isCard ? 850 : 950,
-
-                    ease: 'outExpo',
-                });
-
-                revealObserver?.unobserve(element);
-            });
-        },
-
-        {
-            threshold: 0.12,
-
-            rootMargin: '0px 0px -40px 0px',
-        },
-    );
-
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
-    });
-});
-
-/*
-|--------------------------------------------------------------------------
-| NETTOYAGE
-|--------------------------------------------------------------------------
-*/
-
 onBeforeUnmount(() => {
-    revealObserver?.disconnect();
-
     modelViewerElement?.remove();
 
     modelViewerElement = null;
@@ -540,231 +340,52 @@ onBeforeUnmount(() => {
             <section
                 class="relative isolate overflow-hidden border-b border-amber-400/20"
             >
-                <div class="absolute inset-0 -z-30 bg-black"></div>
-
                 <div
-                    class="hero-orb absolute top-10 -left-40 -z-20 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-[150px]"
-                ></div>
-
-                <div
-                    class="hero-orb absolute top-0 right-0 -z-20 h-[650px] w-[650px] rounded-full bg-white/[0.04] blur-[160px]"
-                ></div>
-
-                <!-- ÉCLATS -->
-
-                <span
-                    class="bling-sparkle absolute top-[19%] left-[5%] text-3xl text-amber-200"
+                    class="mx-auto grid max-w-[1500px] items-center gap-8 px-6 py-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:px-10 lg:py-16"
                 >
-                    ✦
-                </span>
-
-                <span
-                    class="bling-sparkle absolute top-[29%] left-[35%] text-xl text-white"
-                >
-                    ✦
-                </span>
-
-                <span
-                    class="bling-sparkle absolute top-[14%] right-[10%] text-3xl text-white"
-                >
-                    ✦
-                </span>
-
-                <span
-                    class="bling-sparkle absolute right-[42%] bottom-[20%] text-xl text-amber-300"
-                >
-                    ✦
-                </span>
-
-                <!-- LIGNE BELGIQUE -->
-
-                <div class="absolute top-0 right-0 hidden h-full w-1.5 lg:flex">
-                    <div class="h-full flex-1 bg-black"></div>
-
-                    <div class="h-full flex-1 bg-yellow-400"></div>
-
-                    <div class="h-full flex-1 bg-red-600"></div>
-                </div>
-
-                <div
-                    class="mx-auto grid min-h-[690px] max-w-[1500px] items-center gap-12 px-6 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:px-10 lg:py-20"
-                >
-                    <!-- HERO TEXTE -->
-
                     <div class="relative z-10">
-                        <div
-                            class="hero-animate mb-7 flex flex-wrap items-center gap-3"
-                        >
-                            <span
-                                class="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase"
-                            >
-                                Moissanite VVS
-                            </span>
-
-                            <span class="text-amber-500"> • </span>
-
-                            <span
-                                class="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase"
-                            >
-                                Iced Out
-                            </span>
-
-                            <span class="text-amber-500"> • </span>
-
-                            <span
-                                class="text-xs font-semibold tracking-[0.25em] text-amber-300 uppercase"
-                            >
-                                Bustdown
-                            </span>
-                        </div>
-
                         <h1
-                            class="hero-animate relative max-w-3xl overflow-hidden text-[clamp(3rem,17vw,4rem)] leading-[0.8] font-black tracking-[-0.06em] uppercase sm:text-[5.5rem] lg:text-[7rem]"
+                            class="text-[clamp(2.6rem,9vw,6.6rem)] leading-[0.9] font-black tracking-[-0.06em]"
                         >
-                            <span
-                                class="bg-gradient-to-b from-white via-zinc-100 to-zinc-500 bg-clip-text text-transparent"
-                            >
-                                VVS
-                            </span>
-
-                            <br />
-
-                            <span
-                                class="bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent"
-                            >
-                                FLAWLESS
-                            </span>
-
-                            <span
-                                class="absolute top-2 -right-2 hidden text-3xl text-amber-200 sm:block"
-                            >
-                                ✦
-                            </span>
-
-                            <span
-                                class="brand-shine pointer-events-none absolute top-0 -left-[30%] h-full w-[18%] -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent blur-sm"
-                            ></span>
+                            VVS<br />FLAWLESS
                         </h1>
 
-                        <div
-                            class="hero-animate mt-8 flex max-w-xl items-center gap-4"
-                        >
-                            <div
-                                class="hidden h-px w-12 bg-gradient-to-r from-transparent to-amber-400 sm:block"
-                            ></div>
-
-                            <p
-                                class="text-2xl leading-tight font-medium text-amber-200 italic sm:text-3xl"
-                            >
-                                {{ translations.hero.tagline }}
-                            </p>
-                        </div>
-
-                        <p
-                            class="hero-animate mt-7 max-w-xl text-sm leading-7 font-medium tracking-[0.08em] text-zinc-300 uppercase sm:text-base"
-                        >
-                            {{ translations.hero.description }}
+                        <p class="mt-6 max-w-xl text-xl leading-snug text-[#d3bc94] sm:text-2xl">
+                            {{ translations.hero.tagline }}
                         </p>
 
-                        <!-- FEATURES -->
-
-                        <div
-                            class="hero-animate mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
-                        >
-                            <div
-                                class="rounded-xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur"
+                        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                            <a
+                                href="#collection"
+                                class="inline-flex min-h-11 items-center rounded-md bg-[#d3bc94] px-5 py-3 text-sm font-bold text-black hover:bg-[#e1cda8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
-                                <div class="text-xl text-amber-300">◇</div>
-
-                                <p
-                                    class="mt-2 text-[10px] font-bold tracking-wider uppercase"
-                                >
-                                    Moissanite
-                                </p>
-
-                                <p class="text-[10px] text-zinc-500">VVS</p>
-                            </div>
-
-                            <div
-                                class="rounded-xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur"
-                            >
-                                <div class="text-lg text-amber-300">♢</div>
-
-                                <p
-                                    class="mt-2 text-[10px] font-bold tracking-wider uppercase"
-                                >
-                                    {{ translations.collection.japanese }}
-                                </p>
-
-                                <p class="text-[10px] text-zinc-500">
-                                    {{ translations.hero.selected }}
-                                </p>
-                            </div>
-
-                            <div
-                                class="rounded-xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur"
-                            >
-                                <div class="text-lg text-amber-300">✦</div>
-
-                                <p
-                                    class="mt-2 text-[10px] font-bold tracking-wider uppercase"
-                                >
-                                    {{ translations.collection.swiss }}
-                                </p>
-
-                                <p class="text-[10px] text-zinc-500">
-                                    {{ translations.collection.premium }}
-                                </p>
-                            </div>
-
-                            <div
-                                class="rounded-xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur"
-                            >
-                                <div class="text-lg text-amber-300">↗</div>
-
-                                <p
-                                    class="mt-2 text-[10px] font-bold tracking-wider uppercase"
-                                >
-                                    {{ translations.navigation.country }}
-                                </p>
-
-                                <p class="text-[10px] text-zinc-500">
-                                    {{ translations.hero.handover }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="hero-animate mt-9 flex flex-wrap gap-4">
+                                {{ translations.hero.shop_collection }}
+                            </a>
                             <a
                                 href="#concept"
-                                class="rounded-lg border border-amber-300/50 bg-amber-300/[0.04] px-7 py-4 text-sm font-bold tracking-[0.1em] text-amber-200 uppercase shadow-[0_0_25px_rgba(251,191,36,0.08)] transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:bg-amber-300 hover:text-black"
+                                class="inline-flex min-h-11 items-center text-sm text-zinc-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
                                 {{ translations.hero.concept }}
                             </a>
                         </div>
+
+                        <figure class="mt-8 max-w-md border-t border-white/15 pt-5">
+                            <blockquote class="text-sm leading-6 text-zinc-300">
+                                {{ translations.hero.description }}
+                            </blockquote>
+                            <figcaption class="mt-2 text-sm font-semibold text-[#d3bc94]">
+                                Abou
+                            </figcaption>
+                        </figure>
                     </div>
 
                     <!-- ================================================= -->
                     <!-- MONTRE 3D -->
                     <!-- ================================================= -->
 
-                    <div
-                        class="relative flex min-h-[470px] items-center justify-center lg:min-h-[620px]"
-                    >
+                    <div class="relative flex items-center justify-center">
                         <div
-                            class="absolute h-[65%] w-[65%] rounded-full border border-amber-400/10 bg-amber-400/[0.025]"
-                        ></div>
-
-                        <div
-                            class="absolute h-[85%] w-[85%] rounded-full border border-white/[0.04]"
-                        ></div>
-
-                        <div
-                            class="absolute h-[420px] w-[420px] rounded-full bg-amber-300/10 blur-[90px]"
-                        ></div>
-
-                        <div
-                            class="hero-watch relative z-10 h-[470px] w-full max-w-[720px] sm:h-[550px] lg:h-[640px]"
+                            class="relative z-10 h-[clamp(18rem,75vw,30rem)] w-full max-w-[720px] lg:h-[clamp(30rem,45vw,40rem)]"
                         >
                             <img
                                 v-if="!modelRequested"
@@ -884,35 +505,6 @@ onBeforeUnmount(() => {
                             </div>
                         </div>
 
-                        <!-- BADGE -->
-
-                        <div
-                            class="hero-badge absolute right-0 bottom-[8%] z-20 hidden border border-amber-300/50 bg-black/80 px-6 py-5 text-center shadow-[0_0_35px_rgba(251,191,36,0.12)] backdrop-blur md:block"
-                        >
-                            <p
-                                class="text-[9px] font-bold tracking-[0.3em] text-amber-300 uppercase"
-                            >
-                                360°
-                            </p>
-
-                            <p
-                                class="mt-2 text-sm leading-5 font-bold uppercase"
-                            >
-                                Vue
-                                <br />
-                                Interactive
-                            </p>
-
-                            <div
-                                class="mx-auto mt-3 flex h-5 w-9 overflow-hidden"
-                            >
-                                <span class="flex-1 bg-black"></span>
-
-                                <span class="flex-1 bg-yellow-400"></span>
-
-                                <span class="flex-1 bg-red-600"></span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -930,7 +522,7 @@ onBeforeUnmount(() => {
                 ></div>
 
                 <div class="mx-auto max-w-[1500px]">
-                    <header class="reveal-on-scroll mb-12 text-center">
+                    <header class="mb-12 text-center">
                         <div
                             class="mb-4 flex items-center justify-center gap-3"
                         >
@@ -970,7 +562,7 @@ onBeforeUnmount(() => {
                         <article
                             v-for="watch in props.watches"
                             :key="watch.id"
-                            class="watch-card reveal-on-scroll group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-950 to-black transition duration-500 hover:-translate-y-2 hover:border-amber-300/40 hover:shadow-[0_20px_70px_rgba(251,191,36,0.08)]"
+                            class="watch-card group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-950 to-black transition duration-500 hover:-translate-y-2 hover:border-amber-300/40 hover:shadow-[0_20px_70px_rgba(251,191,36,0.08)]"
                         >
                             <div
                                 class="absolute top-0 left-1/2 z-20 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-300 to-transparent transition-all duration-500 group-hover:w-[85%]"
@@ -985,13 +577,7 @@ onBeforeUnmount(() => {
                                     class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"
                                 ></div>
 
-                                <div
-                                    class="absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/[0.04] blur-[70px]"
-                                ></div>
 
-                                <div
-                                    class="pointer-events-none absolute top-0 -left-1/2 z-10 h-full w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
-                                ></div>
 
                                 <img
                                     v-if="watch.image"
@@ -999,7 +585,7 @@ onBeforeUnmount(() => {
                                     :alt="watch.name"
                                     loading="lazy"
                                     decoding="async"
-                                    class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]"
+                                    class="h-full w-full object-cover"
                                 />
 
                                 <div
@@ -1182,7 +768,7 @@ onBeforeUnmount(() => {
                 class="scroll-mt-24 px-5 pb-8 sm:px-6 lg:px-10"
             >
                 <div
-                    class="reveal-on-scroll mx-auto max-w-[1500px] overflow-hidden rounded-2xl border border-amber-300/30 bg-gradient-to-r from-amber-300/[0.06] via-zinc-950 to-black shadow-[0_0_60px_rgba(251,191,36,0.05)]"
+                    class="mx-auto max-w-[1500px] overflow-hidden rounded-2xl border border-amber-300/30 bg-gradient-to-r from-amber-300/[0.06] via-zinc-950 to-black shadow-[0_0_60px_rgba(251,191,36,0.05)]"
                 >
                     <div
                         class="grid items-center gap-8 p-8 md:grid-cols-[auto_1fr_auto] md:p-10"
@@ -1237,7 +823,7 @@ onBeforeUnmount(() => {
                 class="scroll-mt-24 px-5 py-12 sm:px-6 lg:px-10"
             >
                 <div
-                    class="reveal-on-scroll mx-auto grid max-w-[1500px] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 sm:grid-cols-2 lg:grid-cols-4"
+                    class="mx-auto grid max-w-[1500px] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 sm:grid-cols-2 lg:grid-cols-4"
                 >
                     <div
                         class="border-b border-white/10 p-7 sm:border-r lg:border-b-0"
