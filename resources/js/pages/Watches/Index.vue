@@ -383,7 +383,11 @@ onBeforeUnmount(() => {
                     <!-- MONTRE 3D -->
                     <!-- ================================================= -->
 
-                    <div class="relative flex items-center justify-center">
+                    <div class="relative isolate flex items-center justify-center">
+                        <div
+                            aria-hidden="true"
+                            class="pointer-events-none absolute inset-[5%] -z-10 bg-[radial-gradient(ellipse_at_center,#d3bc9452_0%,#d3bc9422_36%,transparent_72%)]"
+                        ></div>
                         <div
                             class="relative z-10 h-[clamp(18rem,75vw,30rem)] w-full max-w-[720px] lg:h-[clamp(30rem,45vw,40rem)]"
                         >
