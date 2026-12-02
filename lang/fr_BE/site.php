@@ -14,9 +14,10 @@ return [
     ],
 
     'hero' => [
-        'tagline' => 'La culture bustdown arrive en Belgique 🇧🇪',
-        'description' => "Des montres d'exception. Un style unique. Faites pour briller.",
-        'concept' => 'Notre concept',
+        'tagline' => 'Montres iced-out en moissanite VVS, à découvrir en main propre.',
+        'description' => 'Sur une montre, je regarde d’abord le cadran, puis les reflets quand on tourne le poignet. C’est le détail que j’aime montrer en main propre.',
+        'shop_collection' => 'Voir les montres',
+        'concept' => 'Comment réserver',
 
         'view_3d' => 'Voir la montre en 3D',
         'click_to_load' => 'Cliquer pour charger',
