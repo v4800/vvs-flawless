@@ -149,7 +149,7 @@ const showHero = computed(
 <template>
     <Head :title="seo.title" />
 
-    <div class="vvs-storefront vvs-identity min-h-screen text-white">
+    <div class="vvs-storefront min-h-screen text-white">
         <a
             href="#main-content"
             class="sr-only z-[100] rounded-lg bg-amber-300 px-4 py-3 font-bold text-black focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -157,54 +157,82 @@ const showHero = computed(
             {{ translations.accessibility.skip_content }}
         </a>
 
-        <CollectionSiteHeader :seo="seo" />
+        <CollectionSiteHeader :seo="seo" class="vvs-identity" />
 
         <main id="main-content" tabindex="-1">
-            <CollectionHero v-if="showHero" />
+            <CollectionHero v-if="showHero" class="vvs-identity" />
+
+            <div class="collection-toolbar-shell pt-6 pb-8 sm:pt-7 sm:pb-10">
+                <CollectionFilters
+                    :filters="props.filters"
+                    :options="props.filterOptions"
+                    @visual-loading="catalogVisualLoading = $event"
+                />
+            </div>
 
             <section
+                id="collection"
                 tabindex="-1"
                 aria-labelledby="collection-title"
-                id="collection"
-                class="scroll-mt-24 px-5 pb-12 pt-10 sm:px-6 sm:pb-16 lg:px-10 lg:pt-14"
+                class="relative scroll-mt-24 overflow-hidden px-5 py-20 sm:px-6 lg:px-10"
             >
+                <div
+                    aria-hidden="true"
+                    class="absolute top-0 left-1/2 -z-10 h-[400px] w-[900px] -translate-x-1/2 rounded-full bg-amber-500/[0.035] blur-[120px]"
+                ></div>
+
                 <div class="mx-auto max-w-[1500px]">
-                    <header class="vvs-collection-heading collection-intro">
-                        <div>
-                            <component
-                                :is="showHero ? 'h2' : 'h1'"
-                                id="collection-title"
-                                class="vvs-collection-title"
+                    <header class="reveal-on-scroll mb-12 text-center">
+                        <div
+                            class="mb-4 flex items-center justify-center gap-3"
+                        >
+                            <span
+                                aria-hidden="true"
+                                class="h-px w-12 bg-gradient-to-r from-transparent to-amber-400"
+                            ></span>
+                            <span
+                                class="text-[11px] font-bold tracking-[0.4em] text-amber-300 uppercase"
                             >
-                                {{ translations.collection.title_before }}
-                                {{ translations.collection.title_highlight
-                                }}<span aria-hidden="true">.</span>
-                            </component>
+                                {{ translations.collection.eyebrow }}
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="h-px w-12 bg-gradient-to-l from-transparent to-amber-400"
+                            ></span>
                         </div>
-                        <p v-if="showHero">{{ landingCopy.collection_description }}</p>
+
+                        <component
+                            :is="showHero ? 'h2' : 'h1'"
+                            id="collection-title"
+                            class="vvs-display-title max-w-full min-w-0 text-4xl leading-[0.96] break-words sm:text-5xl lg:text-6xl"
+                        >
+                            {{ translations.collection.title_before }}
+                            <span class="vvs-gradient-text">
+                                {{ translations.collection.title_highlight }}
+                            </span>
+                        </component>
+
+                        <p
+                            class="mx-auto mt-4 max-w-2xl text-sm leading-6 text-zinc-500 sm:text-base"
+                        >
+                            {{ landingCopy.collection_description }}
+                        </p>
                     </header>
-                    <div class="collection-toolbar-shell">
-                        <CollectionFilters
-                            :filters="props.filters"
-                            :options="props.filterOptions"
-                            @visual-loading="catalogVisualLoading = $event"
-                        />
-                    </div>
 
                     <div
                         v-if="showSourcedModels || props.watches.length"
                         :aria-busy="catalogVisualLoading"
-                        class="vvs-catalog-grid grid gap-x-6 gap-y-8 transition-opacity duration-200 motion-reduce:transition-none sm:grid-cols-2 lg:gap-y-10 xl:grid-cols-3"
+                        class="grid gap-6 transition-opacity duration-200 motion-reduce:transition-none sm:grid-cols-2 xl:grid-cols-3"
                     >
+                        <SourcedWatches
+                            v-if="showSourcedModels"
+                            :models="visibleSourcedModels"
+                        />
+
                         <CollectionWatchCard
                             v-for="watch in props.watches"
                             :key="watch.id"
                             :watch="watch"
-                        />
-
-                        <SourcedWatches
-                            v-if="showSourcedModels"
-                            :models="visibleSourcedModels"
                         />
                     </div>
 
@@ -233,25 +261,18 @@ const showHero = computed(
                 </div>
             </section>
 
-            <OrderSteps />
-            <AboutSection />
-            <PickupSection />
-            <FaqSection />
-            <ContactSection />
+            <SeoContentHub />
+            <div class="vvs-storefront vvs-identity">
+                <OrderSteps />
+                <AboutSection />
+                <PickupSection />
+                <FaqSection />
+                <ContactSection />
+            </div>
         </main>
 
-        <CollectionFooter />
+        <div class="vvs-identity">
+            <CollectionFooter />
+        </div>
     </div>
 </template>
-
-<style scoped>
-.collection-intro {
-    border-block-start: 1px solid rgb(255 255 255 / 15%);
-    padding-block-start: clamp(1.25rem, 3vw, 2rem);
-}
-
-.collection-intro > p {
-    color: #d4d4d8;
-    max-inline-size: 58ch;
-}
-</style>
