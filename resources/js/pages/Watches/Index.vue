@@ -166,10 +166,10 @@ const showHero = computed(
                 tabindex="-1"
                 aria-labelledby="collection-title"
                 id="collection"
-                class="relative scroll-mt-24 overflow-hidden px-5 py-20 sm:px-6 lg:px-10"
+                class="scroll-mt-24 px-5 pb-12 pt-10 sm:px-6 sm:pb-16 lg:px-10 lg:pt-14"
             >
                 <div class="mx-auto max-w-[1500px]">
-                    <header class="vvs-collection-heading">
+                    <header class="vvs-collection-heading collection-intro">
                         <div>
                             <component
                                 :is="showHero ? 'h2' : 'h1'"
@@ -194,7 +194,7 @@ const showHero = computed(
                     <div
                         v-if="showSourcedModels || props.watches.length"
                         :aria-busy="catalogVisualLoading"
-                        class="vvs-catalog-grid grid gap-6 transition-opacity duration-200 motion-reduce:transition-none sm:grid-cols-2 xl:grid-cols-3"
+                        class="vvs-catalog-grid grid gap-x-6 gap-y-8 transition-opacity duration-200 motion-reduce:transition-none sm:grid-cols-2 lg:gap-y-10 xl:grid-cols-3"
                     >
                         <CollectionWatchCard
                             v-for="watch in props.watches"
@@ -243,3 +243,15 @@ const showHero = computed(
         <CollectionFooter />
     </div>
 </template>
+
+<style scoped>
+.collection-intro {
+    border-block-start: 1px solid rgb(255 255 255 / 15%);
+    padding-block-start: clamp(1.25rem, 3vw, 2rem);
+}
+
+.collection-intro > p {
+    color: #d4d4d8;
+    max-inline-size: 58ch;
+}
+</style>
