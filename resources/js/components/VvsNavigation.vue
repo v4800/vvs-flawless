@@ -128,7 +128,7 @@ const currentStep = computed(() => steps.value[currentStepIndex.value]);
 <template>
     <div class="sticky top-3 z-40 mx-auto mb-6 max-w-6xl px-3 sm:top-4 sm:px-4">
         <div
-            class="flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0b0b0a]/95 px-3 py-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:px-4"
+            class="flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#141311] px-3 py-2.5 sm:px-4"
         >
             <Link
                 v-if="showBack"
@@ -191,7 +191,7 @@ const currentStep = computed(() => steps.value[currentStepIndex.value]);
                     </summary>
 
                     <div
-                        class="absolute top-full right-0 z-50 mt-3 w-44 rounded-2xl border border-white/10 bg-zinc-950/98 p-1.5 shadow-2xl shadow-black/60"
+                        class="absolute top-full right-0 z-50 mt-3 w-44 rounded-2xl border border-white/10 bg-[#201e1a] p-1.5 shadow-2xl shadow-black/60"
                     >
                         <Link
                             v-for="language in languageLinks"

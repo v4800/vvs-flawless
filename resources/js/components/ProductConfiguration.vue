@@ -149,34 +149,18 @@ const formatPrice = (price) => {
 
         <ReservationPriceSummary :price="selectedPrice" compact />
 
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            <div class="vvs-choice-card min-w-0 rounded-2xl border p-4 sm:p-5">
-                <p
-                    class="text-[9px] font-black tracking-[0.2em] text-zinc-400 uppercase"
-                >
-                    {{ translations.product.estimated_availability }}
-                </p>
-
-                <p class="mt-2 font-bold text-zinc-200">
-                    {{
-                        watch.delivery_estimate ??
-                        translations.product.estimated_delay
-                    }}
-                </p>
+        <dl class="mt-5 divide-y divide-white/15 border-y border-white/15 text-sm">
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="text-zinc-400">{{ translations.product.estimated_availability }}</dt>
+                <dd class="font-medium">
+                    {{ watch.delivery_estimate ?? translations.product.estimated_delay }}
+                </dd>
             </div>
-
-            <div class="vvs-choice-card min-w-0 rounded-2xl border p-4 sm:p-5">
-                <p
-                    class="text-[9px] font-black tracking-[0.2em] text-zinc-400 uppercase"
-                >
-                    {{ translations.product.reception }}
-                </p>
-
-                <p class="mt-2 font-bold text-zinc-200">
-                    {{ translations.product.handover_or_delivery }}
-                </p>
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="text-zinc-400">{{ translations.product.reception }}</dt>
+                <dd class="font-medium">{{ translations.product.handover_or_delivery }}</dd>
             </div>
-        </div>
+        </dl>
 
         <a
             href="#reservation"

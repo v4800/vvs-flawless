@@ -15,8 +15,8 @@ return array_replace_recursive($base, [
         'skip_content' => 'Zum Inhalt springen',
     ],
     'hero' => [
-        'tagline' => 'VVS-Moissanit, an Ihrem Handgelenk.',
-        'description' => 'Iced-out-Uhren in silberfarbenen und zweifarbigen Ausführungen. Wählen Sie Ihr Modell; Uhrwerk, Preis und Übergabe stimmen wir mit Ihnen ab.',
+        'tagline' => 'Uhren mit VVS-Moissanit',
+        'description' => 'Silberfarbene und zweifarbige Modelle. Nach Ihrer Anfrage klären wir mit Ihnen Modell, Preis und Übergabetermin.',
         'concept' => 'VVS FLAWLESS entdecken',
         'view_3d' => 'Uhr in 3D ansehen',
         'click_to_load' => 'Zum Laden klicken',
@@ -30,8 +30,8 @@ return array_replace_recursive($base, [
     ],
     'collection' => [
         'eyebrow' => 'Unsere Kollektion',
-        'title_before' => 'Wähle deine',
-        'title_highlight' => 'Uhr',
+        'title_before' => 'Die',
+        'title_highlight' => 'Uhren',
         'description' => 'Entdecke VVS-Moissanit-Uhren im Iced-Out-Stil, vergleiche japanische und Schweizer Werke und reserviere die passende Konfiguration.',
         'image_soon' => 'Bild folgt in Kürze',
         'japanese' => 'Japanisch',

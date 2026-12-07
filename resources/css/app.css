@@ -193,29 +193,8 @@
 }
 
 @layer components {
-    /* Shared storefront backdrop: solid dark surfaces with restrained,
-       static light accents. No marble texture or decorative image asset. */
     .vvs-storefront {
-        background-color: #070707;
-        background-image:
-            radial-gradient(
-                circle at 12% 8%,
-                rgb(217 166 46 / 0.055),
-                transparent 26rem
-            ),
-            radial-gradient(
-                circle at 88% 18%,
-                rgb(255 255 255 / 0.035),
-                transparent 30rem
-            ),
-            radial-gradient(
-                circle at 50% 62%,
-                rgb(113 113 122 / 0.04),
-                transparent 34rem
-            ),
-            linear-gradient(180deg, #090909 0%, #050505 48%, #080808 100%);
-        background-attachment: scroll;
-        background-repeat: no-repeat;
+        background: var(--vvs-storefront-background);
     }
 
     .vvs-display-title {
@@ -3057,3 +3036,67 @@ main.vvs-storefront a.bg-amber-300.px-5.py-4 {
     }
 }
 /* VVS SIMPLE INTRO END */
+
+
+.vvs-storefront .vvs-gradient-text {
+    background: none;
+    color: #eee8dd;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+    text-shadow: none;
+}
+
+.vvs-storefront :is(.vvs-luxury-card, .vvs-premium-panel, .vvs-choice-card) {
+    background: var(--vvs-storefront-panel);
+    border-color: #51493e;
+    box-shadow: none;
+}
+
+.vvs-storefront .watch-card {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.vvs-storefront :is(.watch-card, .watch-card > a:first-child, .vvs-title-accent)::after,
+.vvs-storefront #collection > div > header::after {
+    display: none;
+}
+
+.vvs-storefront .collection-toolbar-shell :is(section, input, select),
+.vvs-storefront .vvs-form :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    background: var(--vvs-storefront-panel);
+    border-color: #51493e;
+    box-shadow: none;
+}
+
+.vvs-storefront .vvs-button-primary {
+    background: #d5c5a9;
+    color: #171612;
+}
+
+.vvs-storefront .vvs-button-primary:hover {
+    background: #e6d9c3;
+}
+
+.vvs-storefront .vvs-button-secondary {
+    background: transparent;
+    color: #eee8dd;
+}
+
+.vvs-storefront :is(.vvs-button-primary, .vvs-button-secondary) {
+    border-radius: 2px;
+    box-shadow: none;
+    letter-spacing: normal;
+    text-transform: none;
+    transform: none;
+}
+
+.vvs-storefront :is(.vvs-button-primary, .vvs-button-secondary)::before {
+    display: none;
+}
+
+.vvs-storefront .vvs-reservation-offer {
+    border-color: #51493e;
+}

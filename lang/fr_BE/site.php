@@ -15,8 +15,8 @@ return [
     ],
 
     'hero' => [
-        'tagline' => 'La moissanite VVS, à votre poignet.',
-        'description' => 'Montres iced-out, finitions argentées ou bicolores. Choisissez votre modèle ; nous confirmons le mouvement, le prix et la remise avec vous.',
+        'tagline' => 'Montres serties de moissanite VVS',
+        'description' => 'Modèles argentés ou bicolores. Envoyez votre demande et nous convenons avec vous du modèle, du prix et du rendez-vous.',
         'concept' => 'Découvrir VVS FLAWLESS',
 
         'view_3d' => 'Voir la montre en 3D',
@@ -32,8 +32,8 @@ return [
 
     'collection' => [
         'eyebrow' => 'Notre collection',
-        'title_before' => 'Choisissez votre',
-        'title_highlight' => 'montre',
+        'title_before' => 'Les',
+        'title_highlight' => 'montres',
         'description' => 'Découvrez nos montres VVS serties de moissanite, aux finitions iced-out, comparez les mouvements japonais et suisses, puis réservez la configuration qui vous convient.',
         'image_soon' => 'Image bientôt',
         'japanese' => 'Japonais',

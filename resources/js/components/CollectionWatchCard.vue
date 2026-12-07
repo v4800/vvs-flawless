@@ -56,7 +56,7 @@ const formattedPrice = computed(() => {
 
 <template>
     <article
-        class="watch-card reveal-on-scroll group relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-2xl border border-white/10 bg-[#090909] transition duration-300 hover:border-amber-300/25"
+        class="watch-card flex min-w-0 flex-col self-stretch border-b border-white/15"
     >
         <Link
             :href="href"
@@ -86,37 +86,31 @@ const formattedPrice = computed(() => {
             </div>
         </Link>
 
-        <div class="flex flex-1 flex-col p-5">
+        <div class="flex flex-1 flex-col py-4">
             <h3
-                class="vvs-watch-title min-h-[3.75rem] text-center text-2xl leading-tight text-white"
+                class="vvs-watch-title text-2xl leading-tight text-white"
             >
                 {{ watch.name }}
             </h3>
 
-            <p
-                class="mt-2 text-center text-[11px] font-bold tracking-[0.18em] text-amber-300 uppercase"
-            >
-                Moissanite VVS
-            </p>
-
             <Link
                 :href="href"
-                class="mt-4 rounded-xl border border-white/10 bg-black/35 px-4 py-3 text-center transition hover:border-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 transition hover:border-amber-300/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
             >
                 <p
-                    class="text-[9px] font-bold tracking-[0.16em] text-zinc-500 uppercase"
+                    class="text-sm text-zinc-400"
                 >
                     {{ landingCopy.starting_at }}
                 </p>
 
-                <p class="vvs-price mt-1 inline-block text-2xl font-black">
+                <p class="text-lg font-semibold text-white">
                     {{ formattedPrice }}
                 </p>
             </Link>
 
             <p
                 v-if="watch.short_description"
-                class="mt-3 text-center text-sm leading-5 text-zinc-400"
+                class="mt-3 text-sm leading-5 text-zinc-400"
             >
                 {{ watch.short_description }}
             </p>

@@ -25,27 +25,26 @@ const backLabel = computed(() => page.props.translations.vvs_navigation.collecti
         <VvsNavigation :back-href="collectionHref" :back-label="backLabel" />
 
         <main id="main-content" tabindex="-1" class="px-5 pb-24 sm:px-6 lg:px-10">
-            <header class="mx-auto max-w-4xl pt-14 text-center sm:pt-20">
-                <p class="vvs-eyebrow">{{ copy.eyebrow }}</p>
-                <h1 class="vvs-display-title mt-5 text-[clamp(2.7rem,7vw,5rem)] leading-tight">
+            <header class="mx-auto max-w-6xl pt-10 sm:pt-16">
+                <h1 class="vvs-display-title max-w-3xl text-[clamp(2.4rem,5vw,4.25rem)] leading-tight">
                     {{ copy.title }}
                 </h1>
-                <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-300">
+                <p class="mt-4 max-w-2xl text-base leading-8 text-zinc-300">
                     {{ copy.intro }}
                 </p>
             </header>
 
             <section class="mx-auto mt-16 max-w-6xl" :aria-label="copy.zones_title">
                 <h2 class="text-2xl font-semibold sm:text-3xl">{{ copy.zones_title }}</h2>
-                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-5 divide-y divide-white/15 border-y border-white/15">
                     <article
                         v-for="zone in copy.zones"
                         :key="zone.code"
-                        class="vvs-luxury-card min-w-0 rounded-2xl border p-6"
+                        class="grid min-w-0 gap-1 py-4 sm:grid-cols-[3rem_minmax(9rem,1fr)_2fr] sm:items-baseline sm:gap-4"
                     >
                         <p class="text-xs font-bold tracking-[0.18em] text-amber-200">{{ zone.code }}</p>
-                        <h3 class="mt-3 text-xl font-semibold">{{ zone.name }}</h3>
-                        <p class="mt-3 text-sm leading-7 text-zinc-300">{{ zone.detail }}</p>
+                        <h3 class="text-lg font-semibold">{{ zone.name }}</h3>
+                        <p class="text-sm leading-7 text-zinc-300">{{ zone.detail }}</p>
                     </article>
                 </div>
             </section>

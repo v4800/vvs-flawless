@@ -1,12 +1,15 @@
-/* VVS — champagne, ink and warm ivory. Scoped to the public storefront. */
+/* Shared colours for the public storefront. */
+:root {
+    --vvs-storefront-background: #141311;
+    --vvs-storefront-panel: #201e1a;
+    --vvs-storefront-media: #181715;
+}
+
 .vvs-identity {
     --vvs-editorial-paper: #f3eee5;
     --vvs-editorial-champagne: #d5c5a9;
     --vvs-editorial-muted: #b7b1a7;
     --vvs-editorial-line: #393630;
-    --vvs-storefront-background: #24211e;
-    --vvs-storefront-panel: #2e2925;
-    --vvs-storefront-media: #181614;
     --vvs-ink: #171612;
     --vvs-ivory: #e9e2d6;
     --vvs-serif: 'Cormorant Garamond', Georgia, serif;
@@ -231,7 +234,7 @@
     font-size: 0.95rem;
 }
 .vvs-editorial-hero {
-    background: #121210;
+    background: var(--vvs-storefront-background);
     overflow: hidden;
 }
 .vvs-editorial-hero__layout {
@@ -322,11 +325,10 @@
 }
 .vvs-editorial-hero__visual figcaption {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-end;
     width: 100%;
     margin: 0;
-    padding: 0.9rem 0;
+    padding: 0.65rem 0;
     position: relative;
     border-top: 1px solid #514a3e;
     background: transparent;
@@ -334,29 +336,6 @@
     font-size: 0.75rem;
     line-height: 1.6;
 }
-.vvs-editorial-hero__specs {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 2.5rem;
-    width: min(100% - 5rem, 1440px);
-    min-height: 64px;
-    margin: auto;
-    border-top: 1px solid #393630;
-    color: #b7b1a7;
-    font-size: 0.63rem;
-    letter-spacing: 0.08em;
-}
-.vvs-editorial-hero__specs a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-left: auto;
-    color: #d5c5a9;
-    font-size: 1.4rem;
-}
-
 .vvs-editorial-order {
     width: min(100% - 5rem, 1320px);
     margin: auto;
@@ -475,10 +454,6 @@
 }
 .vvs-identity #contact {
     border-top: 1px solid #393630;
-}
-.vvs-identity #contact > div > div {
-    padding-inline: 0;
-    border: 0;
 }
 .vvs-footer-link {
     display: flex;
@@ -724,13 +699,6 @@
         grid-row: 5;
         gap: 0.75rem 1.3rem;
         margin-top: 1.5rem;
-    }
-    .vvs-editorial-hero__specs {
-        width: calc(100% - 2.5rem);
-        gap: 1rem;
-        min-height: 60px;
-        font-size: 0.56rem;
-        letter-spacing: normal;
     }
     .vvs-editorial-order,
     .vvs-about-story,

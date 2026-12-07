@@ -15,8 +15,8 @@ return [
     ],
 
     'hero' => [
-        'tagline' => 'VVS-moissaniet, aan je pols.',
-        'description' => 'Iced-out horloges in zilverkleurige of tweekleurige uitvoering. Kies je model; we bevestigen het uurwerk, de prijs en de overhandiging met je.',
+        'tagline' => 'Horloges met VVS-moissaniet',
+        'description' => 'Zilverkleurige en tweekleurige modellen. Na je aanvraag spreken we het model, de prijs en de overhandiging met je af.',
         'concept' => 'Ontdek VVS FLAWLESS',
 
         'view_3d' => 'Bekijk het horloge in 3D',
@@ -31,8 +31,8 @@ return [
     ],
     'collection' => [
         'eyebrow' => 'Onze collectie',
-        'title_before' => 'Kies jouw',
-        'title_highlight' => 'horloge',
+        'title_before' => 'De',
+        'title_highlight' => 'horloges',
         'description' => 'Ontdek onze VVS-moissanite horloges met iced-out afwerking, vergelijk het Japanse en Zwitserse uurwerk en reserveer jouw favoriete uitvoering.',
         'image_soon' => 'Afbeelding binnenkort',
         'japanese' => 'Japans',

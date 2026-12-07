@@ -52,18 +52,9 @@ const hero = page.props.landingCopy.hero;
                     />
                 </picture>
                 <figcaption>
-                    <span>{{ hero.signature_title }}</span>
                     <span>{{ hero.signature_material }}</span>
                 </figcaption>
             </figure>
-        </div>
-        <div class="vvs-editorial-hero__specs">
-            <span>{{ hero.badge_stone }}</span>
-            <span>{{ hero.color_title }}</span>
-            <span>{{ hero.markets_title }}</span>
-            <a href="#collection" :aria-label="translations.concept.cta">
-                <span aria-hidden="true">↓</span>
-            </a>
         </div>
     </section>
 </template>

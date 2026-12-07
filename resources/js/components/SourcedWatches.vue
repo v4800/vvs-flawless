@@ -64,7 +64,7 @@ const imageAlt = (model) => {
     <article
         v-for="model in models"
         :key="model.reference"
-        class="watch-card reveal-on-scroll group relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-2xl border border-white/10 bg-[#090909] transition duration-300 hover:border-amber-300/25"
+        class="watch-card flex min-w-0 flex-col self-stretch border-b border-white/15"
     >
         <a
             href="#contact"
@@ -83,35 +83,29 @@ const imageAlt = (model) => {
             </span>
         </a>
 
-        <div class="flex flex-1 flex-col p-5">
+        <div class="flex flex-1 flex-col py-4">
             <h3
-                class="vvs-display-title min-h-[3.75rem] text-center text-2xl leading-tight text-white"
+                class="vvs-display-title text-2xl leading-tight text-white"
             >
                 {{ model.name }}
             </h3>
 
-            <p
-                class="mt-2 text-center text-[11px] font-bold tracking-[0.18em] text-amber-300 uppercase"
-            >
-                Moissanite VVS
-            </p>
-
             <div
                 v-if="startingPrice(model)"
-                class="mt-4 rounded-xl border border-white/10 bg-black/35 px-4 py-3 text-center"
+                class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1"
             >
                 <p
-                    class="text-[9px] font-bold tracking-[0.16em] text-zinc-500 uppercase"
+                    class="text-sm text-zinc-400"
                 >
                     {{ startingAtLabel }}
                 </p>
 
-                <p class="vvs-price mt-1 inline-block text-2xl font-black">
+                <p class="text-lg font-semibold text-white">
                     {{ formatPrice(startingPrice(model)) }}
                 </p>
             </div>
 
-            <p class="mt-3 text-center text-sm leading-5 text-zinc-400">
+            <p class="mt-3 text-sm leading-5 text-zinc-400">
                 {{ detailsLabel }}
             </p>
 

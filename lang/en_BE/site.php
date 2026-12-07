@@ -15,8 +15,8 @@ return [
     ],
 
     'hero' => [
-        'tagline' => 'VVS moissanite, on your wrist.',
-        'description' => 'Iced-out watches in silver-tone and two-tone finishes. Choose your model; we confirm the movement, price and handover with you.',
+        'tagline' => 'Watches set with VVS moissanite',
+        'description' => 'Silver-tone and two-tone watches. Send a request and we’ll confirm the model, price and handover with you.',
         'concept' => 'Discover VVS FLAWLESS',
         'view_3d' => 'View the watch in 3D',
         'click_to_load' => 'Click to load',
@@ -31,8 +31,8 @@ return [
 
     'collection' => [
         'eyebrow' => 'Our collection',
-        'title_before' => 'Choose your',
-        'title_highlight' => 'watch',
+        'title_before' => 'The',
+        'title_highlight' => 'watches',
         'description' => 'Discover VVS moissanite watches with an iced-out finish, compare Japanese and Swiss movements, then reserve the configuration that suits you.',
         'image_soon' => 'Image coming soon',
         'japanese' => 'Japanese',

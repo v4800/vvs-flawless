@@ -25,7 +25,7 @@ defineProps({
 
 <template>
     <div
-        class="relative aspect-[3/4] w-full overflow-hidden bg-[radial-gradient(circle_at_50%_42%,rgba(251,191,36,0.07),rgba(7,7,7,0.98)_62%,#050505_100%)]"
+        class="relative aspect-[3/4] w-full overflow-hidden bg-[#181715]"
     >
         <img
             :src="src"
