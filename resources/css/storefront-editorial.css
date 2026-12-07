@@ -1,12 +1,15 @@
-/* VVS — champagne, ink and warm ivory. Scoped to the public storefront. */
+/* Shared public storefront surfaces, including pages without editorial styling. */
+:root {
+    --vvs-storefront-background: #25272a;
+    --vvs-storefront-panel: #303337;
+    --vvs-storefront-media: #18191b;
+    --vvs-storefront-border: #55595f;
+}
 .vvs-identity {
     --vvs-editorial-paper: #f3eee5;
     --vvs-editorial-champagne: #d5c5a9;
     --vvs-editorial-muted: #b7b1a7;
     --vvs-editorial-line: #393630;
-    --vvs-storefront-background: #24211e;
-    --vvs-storefront-panel: #2e2925;
-    --vvs-storefront-media: #181614;
     --vvs-ink: #171612;
     --vvs-ivory: #e9e2d6;
     --vvs-serif: 'Cormorant Garamond', Georgia, serif;
@@ -311,7 +314,7 @@
     position: relative;
     min-width: 0;
     margin: 0;
-    background: #090909;
+    background: var(--vvs-storefront-media);
 }
 .vvs-editorial-hero__visual picture {
     display: block;
@@ -494,7 +497,7 @@
 }
 .vvs-product-page .vvs-movement-switch {
     border-radius: 0;
-    background: #1a1916;
+    background: var(--vvs-storefront-panel);
 }
 .vvs-product-page .vvs-movement-switch a {
     border-radius: 0;
@@ -744,4 +747,50 @@
     border: 1px solid #6c6255;
     border-radius: 0;
     background: var(--vvs-storefront-panel);
+}
+
+
+.vvs-storefront :is(.vvs-luxury-card, .watch-card) {
+    background: var(--vvs-storefront-panel);
+    border-color: var(--vvs-storefront-border);
+    box-shadow: none;
+}
+
+.vvs-storefront :is(.watch-card > a:first-child, .vvs-watch-media) {
+    background: var(--vvs-storefront-media);
+}
+
+.vvs-storefront .watch-card > div > :is(a, div):where([class*='bg-black']) {
+    background: var(--vvs-storefront-background);
+}
+
+.vvs-storefront :is(.collection-toolbar-shell > section, #collection-filter-panel) {
+    background: var(--vvs-storefront-panel);
+    border-color: var(--vvs-storefront-border);
+    box-shadow: none;
+}
+
+.vvs-storefront .collection-toolbar-shell
+    :is(input, select, [class*='bg-[#0b0b0b]']) {
+    background: var(--vvs-storefront-background);
+    border-color: var(--vvs-storefront-border);
+}
+
+.vvs-storefront .vvs-form :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    background: var(--vvs-storefront-background);
+}
+
+.vvs-storefront .vvs-delivery-step {
+    background: var(--vvs-storefront-panel);
+    border-color: var(--vvs-storefront-border);
+}
+
+.vvs-storefront footer,
+.vvs-confirmation-page .vvs-confirmation-receipt > div:first-child {
+    background: var(--vvs-storefront-media);
+}
+
+.vvs-navigation-surface {
+    background: var(--vvs-storefront-panel);
+    border-color: var(--vvs-storefront-border);
 }
