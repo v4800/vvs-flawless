@@ -61,7 +61,7 @@ const backLabel = computed(() => page.props.translations.vvs_navigation.collecti
                     <li
                         v-for="(step, index) in copy.steps"
                         :key="index"
-                        class="vvs-delivery-step rounded-2xl border p-6"
+                        class="rounded-2xl border border-white/10 bg-white/[0.035] p-6"
                     >
                         <span class="text-sm font-bold text-amber-200">0{{ index + 1 }}</span>
                         <p class="mt-4 text-sm leading-7 text-zinc-300">{{ step }}</p>

@@ -193,8 +193,29 @@
 }
 
 @layer components {
+    /* Shared storefront backdrop: solid dark surfaces with restrained,
+       static light accents. No marble texture or decorative image asset. */
     .vvs-storefront {
-        background: var(--vvs-storefront-background);
+        background-color: #070707;
+        background-image:
+            radial-gradient(
+                circle at 12% 8%,
+                rgb(217 166 46 / 0.055),
+                transparent 26rem
+            ),
+            radial-gradient(
+                circle at 88% 18%,
+                rgb(255 255 255 / 0.035),
+                transparent 30rem
+            ),
+            radial-gradient(
+                circle at 50% 62%,
+                rgb(113 113 122 / 0.04),
+                transparent 34rem
+            ),
+            linear-gradient(180deg, #090909 0%, #050505 48%, #080808 100%);
+        background-attachment: scroll;
+        background-repeat: no-repeat;
     }
 
     .vvs-display-title {
