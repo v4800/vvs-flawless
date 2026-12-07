@@ -137,16 +137,13 @@ const showSourcedModels = computed(() => {
     );
 });
 
-const scrollToCollection = () => {
-    const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    document.getElementById('collection')?.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-    });
-};
+const showHero = computed(
+    () =>
+        props.pagination.currentPage === 1 &&
+        !hiddenFiltersActive.value &&
+        normalizeSearchText(props.filters.q) === '' &&
+        (props.filters.sort ?? 'newest') === 'newest',
+);
 </script>
 
 <template>
@@ -163,22 +160,28 @@ const scrollToCollection = () => {
         <CollectionSiteHeader :seo="seo" />
 
         <main id="main-content" tabindex="-1">
-            <CollectionHero @scroll-to-collection="scrollToCollection" />
+            <CollectionHero v-if="showHero" />
 
             <section
+                tabindex="-1"
+                aria-labelledby="collection-title"
                 id="collection"
                 class="relative scroll-mt-24 overflow-hidden px-5 py-20 sm:px-6 lg:px-10"
             >
                 <div class="mx-auto max-w-[1500px]">
                     <header class="vvs-collection-heading">
                         <div>
-                            <h2>
+                            <component
+                                :is="showHero ? 'h2' : 'h1'"
+                                id="collection-title"
+                                class="vvs-collection-title"
+                            >
                                 {{ translations.collection.title_before }}
                                 {{ translations.collection.title_highlight
                                 }}<span aria-hidden="true">.</span>
-                            </h2>
+                            </component>
                         </div>
-                        <p>{{ landingCopy.collection_description }}</p>
+                        <p v-if="showHero">{{ landingCopy.collection_description }}</p>
                     </header>
                     <div class="collection-toolbar-shell">
                         <CollectionFilters
@@ -193,15 +196,15 @@ const scrollToCollection = () => {
                         :aria-busy="catalogVisualLoading"
                         class="vvs-catalog-grid grid gap-6 transition-opacity duration-200 motion-reduce:transition-none sm:grid-cols-2 xl:grid-cols-3"
                     >
-                        <SourcedWatches
-                            v-if="showSourcedModels"
-                            :models="visibleSourcedModels"
-                        />
-
                         <CollectionWatchCard
                             v-for="watch in props.watches"
                             :key="watch.id"
                             :watch="watch"
+                        />
+
+                        <SourcedWatches
+                            v-if="showSourcedModels"
+                            :models="visibleSourcedModels"
                         />
                     </div>
 

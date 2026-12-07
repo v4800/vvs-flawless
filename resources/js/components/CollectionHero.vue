@@ -1,7 +1,6 @@
 <script setup>
 import { usePage } from '@inertiajs/vue3';
 
-const emit = defineEmits(['scroll-to-collection']);
 const page = usePage();
 const translations = page.props.translations;
 const hero = page.props.landingCopy.hero;
@@ -10,27 +9,6 @@ const hero = page.props.landingCopy.hero;
 <template>
     <section class="vvs-editorial-hero" aria-labelledby="vvs-hero-title">
         <div class="vvs-editorial-hero__layout">
-            <div class="vvs-editorial-hero__copy">
-                <h1 id="vvs-hero-title" class="vvs-editorial-wordmark">
-                    {{ translations.hero.tagline }}
-                </h1>
-                <p class="vvs-editorial-hero__description">
-                    {{ translations.hero.description }}
-                </p>
-                <div class="vvs-editorial-hero__actions">
-                    <button
-                        type="button"
-                        class="vvs-editorial-button"
-                        @click="emit('scroll-to-collection')"
-                    >
-                        {{ translations.concept.cta }}
-                        <span aria-hidden="true">↗</span>
-                    </button>
-                    <a href="#about" class="vvs-editorial-text-link">
-                        {{ translations.hero.concept }}
-                    </a>
-                </div>
-            </div>
             <figure class="vvs-editorial-hero__visual">
                 <picture>
                     <source
@@ -40,7 +18,7 @@ const hero = page.props.landingCopy.hero;
                             /images/vvs-watch-hero-1024.webp 1024w,
                             /images/vvs-watch-hero.webp      1536w
                         "
-                        sizes="(min-width: 1520px) 864px, (min-width: 768px) 60vw, 100vw"
+                        sizes="(min-width: 1640px) 1040px, (min-width: 960px) 64vw, 100vw"
                         type="image/webp"
                     />
                     <img
@@ -57,6 +35,20 @@ const hero = page.props.landingCopy.hero;
                     <span>{{ hero.signature_material }}</span>
                 </figcaption>
             </figure>
+            <div class="vvs-editorial-hero__copy">
+                <h1 id="vvs-hero-title" class="vvs-editorial-wordmark">
+                    {{ translations.hero.tagline }}
+                </h1>
+                <p class="vvs-editorial-hero__description">
+                    {{ translations.hero.description }}
+                </p>
+                <div class="vvs-editorial-hero__actions">
+                    <a href="#collection" class="vvs-editorial-button">
+                        {{ translations.concept.cta }}
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 </template>

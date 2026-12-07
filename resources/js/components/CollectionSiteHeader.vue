@@ -6,6 +6,14 @@ const props = defineProps({ seo: { type: Object, required: true } });
 const page = usePage();
 const translations = page.props.translations;
 const mobileMenuOpen = ref(false);
+const menuToggle = ref(null);
+
+const closeMenuFromKeyboard = () => {
+    if (!mobileMenuOpen.value) return;
+
+    mobileMenuOpen.value = false;
+    menuToggle.value?.focus();
+};
 const languages = [
     { code: 'FR', locale: 'fr_BE', hreflang: 'fr-BE', label: 'Français' },
     { code: 'NL', locale: 'nl_BE', hreflang: 'nl-BE', label: 'Nederlands' },
@@ -29,14 +37,14 @@ const currentLanguage = computed(
 );
 const navigation = computed(() => [
     { href: '#collection', label: translations.navigation.watches },
-    { href: '#about', label: translations.navigation.about },
     { href: '#pickup', label: translations.navigation.delivery },
+    { href: '#about', label: translations.navigation.about },
     { href: '#contact', label: translations.contact.eyebrow },
 ]);
 </script>
 
 <template>
-    <header class="vvs-site-header" @keydown.esc="mobileMenuOpen = false">
+    <header class="vvs-site-header" @keydown.esc="closeMenuFromKeyboard">
         <div class="vvs-site-header__inner">
             <Link
                 :href="page.props.localizedRoutes.watches"
@@ -68,6 +76,13 @@ const navigation = computed(() => [
                 >
             </nav>
             <div class="vvs-site-header__tools">
+                <a
+                    href="#collection"
+                    class="vvs-site-header__collection"
+                    @click="mobileMenuOpen = false"
+                >
+                    {{ translations.navigation.watches }}
+                </a>
                 <details
                     v-if="languageOptions.length"
                     class="vvs-language-menu"
@@ -96,6 +111,7 @@ const navigation = computed(() => [
                 </details>
                 <button
                     type="button"
+                    ref="menuToggle"
                     class="vvs-site-header__toggle"
                     :aria-label="translations.navigation.main_label"
                     :aria-expanded="mobileMenuOpen"
@@ -116,7 +132,7 @@ const navigation = computed(() => [
             </div>
         </div>
         <nav
-            v-if="mobileMenuOpen"
+            v-show="mobileMenuOpen"
             id="vvs-mobile-menu"
             class="vvs-site-header__mobile"
             :aria-label="translations.navigation.main_label"
