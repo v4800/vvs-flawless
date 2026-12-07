@@ -693,6 +693,21 @@
     padding-inline: 0;
     border: 0;
 }
+.vvs-footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--vvs-editorial-paper);
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.vvs-footer-link:hover {
+    color: var(--vvs-editorial-champagne);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .vvs-identity footer {
     border-color: #393630;
     background: var(--vvs-storefront-background);

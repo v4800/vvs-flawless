@@ -5,6 +5,8 @@ import { computed } from 'vue';
 const page = usePage();
 const translations = page.props.translations;
 const localizedRoutes = page.props.localizedRoutes;
+const sectionHref = (section) =>
+    `${page.component === 'Watches/Index' ? '' : localizedRoutes.watches}#${section}`;
 const hubCards = computed(() => page.props.seoIntentContent?.hub?.cards ?? []);
 
 const guideLinks = computed(() => {
@@ -20,7 +22,7 @@ const guideLinks = computed(() => {
 <template>
     <footer class="border-t border-white/10 bg-black/60 px-6 py-10">
         <div
-            class="mx-auto flex max-w-[1500px] flex-col gap-5 text-center md:flex-row md:items-center md:justify-between md:text-left"
+            class="mx-auto grid max-w-[1500px] gap-6 md:grid-cols-[minmax(12rem,1fr)_2fr] md:gap-x-10"
         >
             <div>
                 <p class="font-black tracking-[0.12em] uppercase">
@@ -32,12 +34,22 @@ const guideLinks = computed(() => {
             </div>
 
             <nav
-                class="flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2"
+                class="grid content-start gap-x-5 sm:grid-cols-2"
                 :aria-label="translations.navigation.main_label"
             >
+                <a :href="sectionHref('pickup')" class="vvs-footer-link">
+                    {{ translations.navigation.delivery }}
+                </a>
+                <a :href="sectionHref('contact')" class="vvs-footer-link">
+                    {{ translations.contact.eyebrow }}
+                </a>
+                <a :href="sectionHref('faq')" class="vvs-footer-link">
+                    {{ translations.faq.title_before }}
+                    {{ translations.faq.title_highlight }}
+                </a>
                 <Link
                     :href="localizedRoutes.about"
-                    class="inline-flex min-h-11 items-center px-1 text-[10px] font-bold tracking-[0.1em] text-zinc-400 uppercase transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    class="vvs-footer-link"
                 >
                     {{ translations.navigation.about }}
                 </Link>
@@ -45,7 +57,7 @@ const guideLinks = computed(() => {
                 <Link
                     v-if="localizedRoutes.deliveryAreas"
                     :href="localizedRoutes.deliveryAreas"
-                    class="inline-flex min-h-11 items-center px-1 text-[10px] font-bold tracking-[0.1em] text-zinc-400 uppercase transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    class="vvs-footer-link"
                 >
                     {{ translations.footer.delivery_areas }}
                 </Link>
@@ -54,27 +66,25 @@ const guideLinks = computed(() => {
                     v-for="guide in guideLinks"
                     :key="guide.href"
                     :href="guide.href"
-                    class="inline-flex min-h-11 items-center px-1 text-[10px] font-bold tracking-[0.1em] text-zinc-400 uppercase transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    class="vvs-footer-link"
                 >
                     {{ guide.title }}
                 </Link>
 
                 <Link
                     :href="localizedRoutes.privacy"
-                    class="inline-flex min-h-11 items-center px-1 text-[10px] font-bold tracking-[0.1em] text-zinc-400 uppercase transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    class="vvs-footer-link"
                 >
                     {{ translations.footer.privacy }}
                 </Link>
                 <Link
                     :href="localizedRoutes.reservationTerms"
-                    class="inline-flex min-h-11 items-center px-1 text-[10px] font-bold tracking-[0.1em] text-zinc-400 uppercase transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    class="vvs-footer-link"
                 >
                     {{ translations.footer.terms }}
                 </Link>
             </nav>
-            <!-- VVS SOCIAL YOUTUBE 20260921 -->
-
-            <p class="text-xs text-zinc-500">
+            <p class="border-t border-white/15 pt-5 text-xs text-zinc-400 md:col-span-2">
                 {{ translations.footer.copyright }}
             </p>
         </div>

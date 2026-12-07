@@ -58,6 +58,8 @@ const formattedPrice = computed(() => {
     <article class="watch-card vvs-catalog-card">
         <Link
             :href="href"
+            prefetch="hover"
+            view-transition
             class="vvs-catalog-card__image"
             :aria-label="`${translations.collection.view_watch} — ${watch.name}`"
         >
@@ -95,6 +97,7 @@ const formattedPrice = computed(() => {
                 </p>
                 <Link
                     :href="href"
+                    view-transition
                     class="vvs-catalog-card__action"
                     :aria-label="`${translations.collection.view_watch} — ${watch.name}`"
                     >{{ translations.collection.view_watch }}

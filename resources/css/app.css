@@ -1265,36 +1265,6 @@ html.vvs-motion-ready:not(.vvs-reduced-motion) .vvs-reveal-ready.vvs-in-view {
     border-top-color: #141210;
 }
 
-/* Progress follows the real Inertia request; it never reserves page height. */
-.vvs-request-progress {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    overflow: hidden;
-    background: rgb(242 213 138 / 0.12);
-    pointer-events: none;
-}
-
-.vvs-request-progress::after {
-    content: '';
-    display: block;
-    height: 100%;
-    width: 35%;
-    background: linear-gradient(90deg, transparent, #f2d58a, transparent);
-    animation: vvs-progress-pass 1.35s ease-in-out infinite;
-}
-
-@keyframes vvs-progress-pass {
-    from {
-        transform: translateX(-100%);
-    }
-    to {
-        transform: translateX(295%);
-    }
-}
-
 @keyframes vvs-loading-turn {
     to {
         transform: rotate(360deg);
@@ -1304,10 +1274,6 @@ html.vvs-motion-ready:not(.vvs-reduced-motion) .vvs-reveal-ready.vvs-in-view {
 @media (prefers-reduced-motion: reduce) {
     .vvs-loading-indicator {
         animation: none;
-    }
-    .vvs-request-progress::after {
-        animation: none;
-        width: 100%;
     }
 }
 
@@ -2649,228 +2615,19 @@ form[role='search']
     }
 }
 
-/* VVS LUCKY FALCON LOADER 20260921
-   Inspiration:
-   Uiverse / xXJollyHAKERXx / lucky-falcon-75
-*/
-
-/*
- * IMPORTANT :
- * aucun voile noir sur la page.
- * La luminosité du site reste totalement inchangée.
- */
-.vvs-route-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-
-    display: grid;
-    place-items: center;
-
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-
-    opacity: 0;
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transition:
-        opacity 120ms ease,
-        visibility 120ms ease;
-}
-
-.vvs-route-loader.is-active {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* conteneur du loader */
-.vvs-lucky-loader {
-    position: relative;
-
-    width: 86px;
-    height: 86px;
-
-    border-radius: 9999px;
-
-    transform: translateZ(0);
-}
-
-/* les deux anneaux */
-.vvs-lucky-loader__ring {
-    position: absolute;
-
-    border-radius: 9999px;
-
-    will-change: transform;
-}
-
-/* anneau principal */
-.vvs-lucky-loader__ring--outer {
-    inset: 0;
-
-    background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 48deg,
-        #8f5e13 78deg,
-        #d9a62e 124deg,
-        #f2d58a 165deg,
-        #fff8df 194deg,
-        #ffffff 211deg,
-        #f2d58a 227deg,
-        #c78a1c 260deg,
-        transparent 307deg,
-        transparent 360deg
-    );
-
-    -webkit-mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 8px),
-        #000 calc(100% - 7px)
-    );
-
-    mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 8px),
-        #000 calc(100% - 7px)
-    );
-
-    filter: drop-shadow(0 0 6px rgb(242 213 138 / 0.55))
-        drop-shadow(0 0 15px rgb(217 166 46 / 0.22));
-
-    animation: vvs-lucky-spin 1.05s linear infinite;
-}
-
-/* deuxième anneau */
-.vvs-lucky-loader__ring--inner {
-    inset: 15px;
-
-    background: conic-gradient(
-        from 180deg,
-        transparent 0deg,
-        transparent 76deg,
-        rgb(255 255 255 / 0.3) 112deg,
-        #fff8df 154deg,
-        #d9a62e 202deg,
-        transparent 258deg,
-        transparent 360deg
-    );
-
-    -webkit-mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 4px),
-        #000 calc(100% - 3px)
-    );
-
-    mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 4px),
-        #000 calc(100% - 3px)
-    );
-
-    filter: drop-shadow(0 0 7px rgb(255 248 223 / 0.28));
-
-    animation: vvs-lucky-spin-reverse 1.55s linear infinite;
-}
-
-/* diamant lumineux au centre */
-.vvs-lucky-loader__core {
-    position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    width: 13px;
-    height: 13px;
-
-    border: 1px solid rgb(255 248 223 / 0.85);
-
-    border-radius: 4px;
-
-    background: radial-gradient(
-        circle at 32% 24%,
-        #ffffff 0%,
-        #fff8df 24%,
-        #f2d58a 48%,
-        #d9a62e 71%,
-        #8f5e13 100%
-    );
-
-    box-shadow:
-        0 0 7px rgb(255 255 255 / 0.52),
-        0 0 16px rgb(242 213 138 / 0.45),
-        0 0 28px rgb(217 166 46 / 0.2);
-
-    transform: translate(-50%, -50%) rotate(45deg);
-
-    animation: vvs-lucky-core 1.25s ease-in-out infinite;
-}
-
-/* aucune animation CPU quand le loader est caché */
-.vvs-route-loader:not(.is-active) .vvs-lucky-loader__ring,
-.vvs-route-loader:not(.is-active) .vvs-lucky-loader__core {
-    animation-play-state: paused;
-}
-
-@keyframes vvs-lucky-spin {
-    to {
-        transform: rotate(360deg);
+/* Keep the current page visible until Inertia has the next page ready. */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 140ms;
+        animation-timing-function: ease-out;
     }
 }
 
-@keyframes vvs-lucky-spin-reverse {
-    to {
-        transform: rotate(-360deg);
-    }
-}
-
-@keyframes vvs-lucky-core {
-    0%,
-    100% {
-        opacity: 0.75;
-
-        transform: translate(-50%, -50%) rotate(45deg) scale(0.88);
-    }
-
-    50% {
-        opacity: 1;
-
-        transform: translate(-50%, -50%) rotate(45deg) scale(1.08);
-    }
-}
-
-/* mobile légèrement plus petit */
-@media (max-width: 640px) {
-    .vvs-lucky-loader {
-        width: 72px;
-        height: 72px;
-    }
-
-    .vvs-lucky-loader__ring--inner {
-        inset: 13px;
-    }
-}
-
-/* accessibilité */
 @media (prefers-reduced-motion: reduce) {
-    .vvs-route-loader {
-        transition: none;
-    }
-
-    .vvs-lucky-loader__ring,
-    .vvs-lucky-loader__core {
-        animation: none !important;
-    }
-
-    .vvs-lucky-loader__ring--outer {
-        transform: rotate(35deg);
-    }
-
-    .vvs-lucky-loader__ring--inner {
-        transform: rotate(-28deg);
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
     }
 }
 

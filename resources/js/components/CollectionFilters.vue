@@ -1,6 +1,6 @@
 <script setup>
 import { router, usePage } from '@inertiajs/vue3';
-import { computed, onBeforeUnmount, reactive, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
 const props = defineProps({
     filters: {
@@ -21,28 +21,18 @@ const emit = defineEmits(['visual-loading']);
 const page = usePage();
 const filtersOpen = ref(false);
 const loading = ref(false);
-const showLoading = ref(false);
 const requestError = ref(false);
-let loadingTimer;
 
 const startLoading = () => {
     loading.value = true;
     requestError.value = false;
-    loadingTimer = window.setTimeout(() => {
-        showLoading.value = true;
-        emit('visual-loading', true);
-    }, 180);
+    emit('visual-loading', true);
 };
 
 const finishLoading = () => {
-    window.clearTimeout(loadingTimer);
-    loadingTimer = undefined;
-    showLoading.value = false;
     loading.value = false;
     emit('visual-loading', false);
 };
-
-onBeforeUnmount(finishLoading);
 
 const copy = computed(() => {
     return (
@@ -373,13 +363,7 @@ const reset = () => {
                             :disabled="loading"
                             class="vvs-catalog-search-submit absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[11px] outline-none"
                         >
-                            <span
-                                v-if="showLoading"
-                                class="vvs-loading-indicator"
-                                aria-hidden="true"
-                            ></span>
                             <svg
-                                v-else
                                 viewBox="0 0 24 24"
                                 aria-hidden="true"
                                 class="h-5 w-5"
@@ -394,7 +378,7 @@ const reset = () => {
                     </div>
                 </form>
 
-                <div class="flex min-w-0 items-center gap-2 md:shrink-0">
+                <div class="flex min-w-0 flex-wrap items-center gap-2 md:shrink-0">
                     <div
                         class="flex h-12 min-w-0 flex-1 items-center rounded-xl border border-white/10 bg-[#0b0b0b] px-3 md:flex-none"
                     >
@@ -445,10 +429,10 @@ const reset = () => {
                         type="button"
                         :aria-label="copy.reset"
                         :disabled="loading"
-                        class="flex h-12 min-h-11 w-12 min-w-11 items-center justify-center rounded-xl border border-white/10 bg-[#0b0b0b] text-xl text-zinc-500 transition hover:border-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-300"
+                        class="min-h-11 shrink-0 border border-white/15 px-3 text-xs font-medium text-zinc-300 hover:underline focus-visible:outline-2 focus-visible:outline-amber-300"
                         @click="reset"
                     >
-                        ×
+                        {{ copy.reset }}
                     </button>
                 </div>
             </div>
@@ -634,10 +618,5 @@ const reset = () => {
                 </div>
             </Transition>
         </div>
-        <div
-            v-if="showLoading"
-            aria-hidden="true"
-            class="vvs-request-progress"
-        ></div>
     </section>
 </template>

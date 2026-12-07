@@ -1,6 +1,6 @@
 <script setup>
 import { Link, usePage } from '@inertiajs/vue3';
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, ref } from 'vue';
 
 defineProps({
     pagination: {
@@ -11,27 +11,16 @@ defineProps({
 
 const page = usePage();
 const loading = ref(false);
-const showProgress = ref(false);
 const requestError = ref(false);
-let progressTimer;
 
 const startLoading = () => {
     loading.value = true;
     requestError.value = false;
-    window.clearTimeout(progressTimer);
-    progressTimer = window.setTimeout(() => {
-        showProgress.value = true;
-    }, 180);
 };
 
 const finishLoading = () => {
-    window.clearTimeout(progressTimer);
-    progressTimer = undefined;
     loading.value = false;
-    showProgress.value = false;
 };
-
-onBeforeUnmount(finishLoading);
 
 const copy = computed(() => {
     return (
@@ -115,15 +104,11 @@ const scrollToCollection = () => {
         :aria-label="copy.navigation"
         :aria-busy="loading"
     >
-        <div
-            v-if="showProgress"
-            class="vvs-request-progress"
-            aria-hidden="true"
-        ></div>
         <Link
             v-if="pagination.previousUrl"
             :href="normalizePaginationUrl(pagination.previousUrl)"
             preserve-scroll
+            view-transition
             @start="startLoading"
             @success="scrollToCollection"
             @error="requestError = true"
@@ -145,7 +130,7 @@ const scrollToCollection = () => {
             </span>
         </p>
 
-        <span v-if="showProgress" role="status" class="sr-only">{{
+        <span v-if="loading" role="status" class="sr-only">{{
             copy.loading
         }}</span>
         <span
@@ -160,6 +145,7 @@ const scrollToCollection = () => {
             v-if="pagination.nextUrl"
             :href="normalizePaginationUrl(pagination.nextUrl)"
             preserve-scroll
+            view-transition
             @start="startLoading"
             @success="scrollToCollection"
             @error="requestError = true"

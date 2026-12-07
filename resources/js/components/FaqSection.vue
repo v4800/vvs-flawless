@@ -12,7 +12,11 @@ const translations = computed(() => page.props.translations);
             {{ translations.faq.title_highlight }}
         </h2>
         <div>
-            <details v-for="faq in translations.faq.items" :key="faq.question">
+            <details
+                v-for="faq in translations.faq.items"
+                :key="faq.question"
+                name="storefront-faq"
+            >
                 <summary>{{ faq.question }}</summary>
                 <p>{{ faq.answer }}</p>
             </details>
