@@ -9,6 +9,27 @@ const hero = page.props.landingCopy.hero;
 <template>
     <section class="vvs-editorial-hero" aria-labelledby="vvs-hero-title">
         <div class="vvs-editorial-hero__layout">
+            <div class="vvs-editorial-hero__copy">
+                <p class="vvs-editorial-label">
+                    VVS FLAWLESS <span aria-hidden="true">/</span>
+                    {{ page.props.landingCopy.brand_country }}
+                </p>
+                <h1 id="vvs-hero-title" class="vvs-editorial-wordmark">
+                    {{ translations.hero.tagline }}
+                </h1>
+                <p class="vvs-editorial-hero__description">
+                    {{ translations.hero.description }}
+                </p>
+                <div class="vvs-editorial-hero__actions">
+                    <a href="#collection" class="vvs-editorial-button">
+                        {{ translations.concept.cta }}
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="#about" class="vvs-editorial-text-link">
+                        {{ translations.hero.concept }}
+                    </a>
+                </div>
+            </div>
             <figure class="vvs-editorial-hero__visual">
                 <picture>
                     <source
@@ -18,7 +39,7 @@ const hero = page.props.landingCopy.hero;
                             /images/vvs-watch-hero-1024.webp 1024w,
                             /images/vvs-watch-hero.webp      1536w
                         "
-                        sizes="(min-width: 1640px) 1040px, (min-width: 960px) 64vw, 100vw"
+                        sizes="(min-width: 1024px) 58vw, 100vw"
                         type="image/webp"
                     />
                     <img
@@ -35,20 +56,14 @@ const hero = page.props.landingCopy.hero;
                     <span>{{ hero.signature_material }}</span>
                 </figcaption>
             </figure>
-            <div class="vvs-editorial-hero__copy">
-                <h1 id="vvs-hero-title" class="vvs-editorial-wordmark">
-                    {{ translations.hero.tagline }}
-                </h1>
-                <p class="vvs-editorial-hero__description">
-                    {{ translations.hero.description }}
-                </p>
-                <div class="vvs-editorial-hero__actions">
-                    <a href="#collection" class="vvs-editorial-button">
-                        {{ translations.concept.cta }}
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </div>
+        </div>
+        <div class="vvs-editorial-hero__specs">
+            <span>{{ hero.badge_stone }}</span>
+            <span>{{ hero.color_title }}</span>
+            <span>{{ hero.markets_title }}</span>
+            <a href="#collection" :aria-label="translations.concept.cta">
+                <span aria-hidden="true">↓</span>
+            </a>
         </div>
     </section>
 </template>

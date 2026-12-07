@@ -107,7 +107,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--vvs-storefront-background);
+    background: #0e0e0d;
     border-bottom: 1px solid #34312b;
 }
 .vvs-site-header__inner {
@@ -231,29 +231,29 @@
     font-size: 0.95rem;
 }
 .vvs-editorial-hero {
-    background: var(--vvs-storefront-background);
+    background: #121210;
     overflow: hidden;
 }
 .vvs-editorial-hero__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    align-items: stretch;
-    width: min(100%, 1640px);
+    grid-template-columns: 0.82fr 1.18fr;
+    align-items: center;
+    gap: 2rem;
+    width: min(100% - 5rem, 1440px);
+    min-height: 680px;
     margin: auto;
 }
 .vvs-editorial-hero__copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(2rem, 4vw, 5rem);
-    background: var(--vvs-storefront-panel);
+    padding: 4rem 0 5rem;
+    position: relative;
+    z-index: 1;
 }
 .vvs-editorial-label span {
     padding-inline: 0.5rem;
 }
 .vvs-editorial-wordmark {
     max-width: none;
-    margin: 0;
+    margin: 1.75rem 0 0;
     font-family: var(--vvs-serif);
     font-size: clamp(3rem, 4.3vw, 4.4rem);
     line-height: 1.02;
@@ -310,8 +310,7 @@
 .vvs-editorial-hero__visual {
     position: relative;
     min-width: 0;
-    margin: 0;
-    background: #090909;
+    margin: 2rem -2rem 2rem 0;
 }
 .vvs-editorial-hero__visual picture {
     display: block;
@@ -327,7 +326,7 @@
     gap: 1rem;
     width: 100%;
     margin: 0;
-    padding: 0.9rem clamp(1.25rem, 3vw, 2.5rem);
+    padding: 0.9rem 0;
     position: relative;
     border-top: 1px solid #514a3e;
     background: transparent;
@@ -335,6 +334,29 @@
     font-size: 0.75rem;
     line-height: 1.6;
 }
+.vvs-editorial-hero__specs {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2.5rem;
+    width: min(100% - 5rem, 1440px);
+    min-height: 64px;
+    margin: auto;
+    border-top: 1px solid #393630;
+    color: #b7b1a7;
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+}
+.vvs-editorial-hero__specs a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    color: #d5c5a9;
+    font-size: 1.4rem;
+}
+
 .vvs-editorial-order {
     width: min(100% - 5rem, 1320px);
     margin: auto;
@@ -617,6 +639,14 @@
     .vvs-site-header__toggle {
         display: flex;
     }
+    .vvs-editorial-hero__layout {
+        width: calc(100% - 3rem);
+        gap: 1rem;
+        min-height: 560px;
+    }
+    .vvs-editorial-hero__visual {
+        margin-right: -1rem;
+    }
     .vvs-editorial-wordmark {
         font-size: clamp(3rem, 6.5vw, 4.5rem);
     }
@@ -630,33 +660,6 @@
         gap: 3rem;
     }
 }
-@media (max-width: 959px) {
-    .vvs-editorial-hero__layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .vvs-editorial-hero__copy {
-        padding: 1.5rem clamp(1.25rem, 5vw, 3rem) 2rem;
-    }
-
-    .vvs-editorial-wordmark {
-        max-width: 16ch;
-        font-size: clamp(2.15rem, 8vw, 3.75rem);
-    }
-
-    .vvs-editorial-hero__description {
-        margin-top: 0.75rem;
-    }
-
-    .vvs-editorial-hero__actions {
-        margin-top: 1rem;
-    }
-
-    .vvs-editorial-hero__visual figcaption {
-        padding-block: 0.6rem;
-    }
-}
-
 @media (max-width: 767px) {
     .vvs-site-header__inner {
         width: calc(100% - 1.5rem);
@@ -681,6 +684,53 @@
     }
     .vvs-site-header__country {
         font-size: 0.5rem;
+    }
+    .vvs-editorial-hero__layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        width: calc(100% - 2.5rem);
+        min-height: 0;
+        padding-block: 2.5rem 2rem;
+    }
+    .vvs-editorial-hero__copy {
+        display: contents;
+    }
+    .vvs-editorial-hero__copy > .vvs-editorial-label {
+        grid-row: 1;
+    }
+    .vvs-editorial-wordmark {
+        grid-row: 2;
+        max-width: 14ch;
+        margin-top: 1rem;
+        font-size: clamp(2.8rem, 12vw, 4.4rem);
+    }
+    .vvs-editorial-hero__visual {
+        grid-row: 3;
+        margin: 1.5rem -1.25rem 0;
+    }
+    .vvs-editorial-hero__visual figcaption {
+        width: calc(100% - 2.5rem);
+        margin-inline: auto;
+        padding: 0.85rem 0;
+        font-size: 0.68rem;
+    }
+    .vvs-editorial-hero__description {
+        grid-row: 4;
+        max-width: 45ch;
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+    }
+    .vvs-editorial-hero__actions {
+        grid-row: 5;
+        gap: 0.75rem 1.3rem;
+        margin-top: 1.5rem;
+    }
+    .vvs-editorial-hero__specs {
+        width: calc(100% - 2.5rem);
+        gap: 1rem;
+        min-height: 60px;
+        font-size: 0.56rem;
+        letter-spacing: normal;
     }
     .vvs-editorial-order,
     .vvs-about-story,
