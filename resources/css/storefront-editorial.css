@@ -228,7 +228,6 @@
     align-items: center;
     gap: 2rem;
     width: min(100% - 5rem, 1440px);
-    min-height: 680px;
     margin: auto;
 }
 .vvs-editorial-hero__copy {
@@ -241,7 +240,7 @@
 }
 .vvs-editorial-wordmark {
     max-width: none;
-    margin: 1.75rem 0 0;
+    margin: 0;
     font-family: var(--vvs-serif);
     font-size: clamp(3rem, 4.3vw, 4.4rem);
     line-height: 1.02;
@@ -322,29 +321,6 @@
     font-size: 0.75rem;
     line-height: 1.6;
 }
-.vvs-editorial-hero__specs {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 2.5rem;
-    width: min(100% - 5rem, 1440px);
-    min-height: 64px;
-    margin: auto;
-    border-top: 1px solid #393630;
-    color: #b7b1a7;
-    font-size: 0.63rem;
-    letter-spacing: 0.08em;
-}
-.vvs-editorial-hero__specs a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-left: auto;
-    color: #d5c5a9;
-    font-size: 1.4rem;
-}
-
 /* Dark catalogue; champagne remains a restrained accent. */
 .vvs-identity #collection {
     max-width: none;
@@ -453,11 +429,8 @@
 .vvs-catalog-card__image > div:first-child {
     background: #11110f;
 }
-.vvs-catalog-card__image img {
-    transition: transform 350ms ease;
-}
-.vvs-catalog-card__image:hover img {
-    transform: scale(1.025);
+.vvs-catalog-card__image .vvs-catalog-card__photo {
+    aspect-ratio: 4 / 5;
 }
 .vvs-identity .vvs-catalog-stock {
     position: absolute;
@@ -481,7 +454,7 @@
 .vvs-catalog-card__placeholder {
     display: grid;
     place-items: center;
-    aspect-ratio: 3/4;
+    aspect-ratio: 4 / 5;
     color: #c3bbae;
     font-size: 1rem;
 }
@@ -856,15 +829,13 @@
     .vvs-editorial-hero__layout {
         width: calc(100% - 3rem);
         gap: 1rem;
-        min-height: 560px;
-    }
+        }
     .vvs-editorial-hero__visual {
         margin-right: -1rem;
     }
     .vvs-editorial-wordmark {
         font-size: clamp(3rem, 6.5vw, 4.5rem);
     }
-    .vvs-editorial-hero__specs,
     .vvs-editorial-order,
     .vvs-about-story,
     .vvs-faq-list {
@@ -899,23 +870,20 @@
         gap: 0;
         width: calc(100% - 2.5rem);
         min-height: 0;
-        padding-block: 2.5rem 2rem;
+        padding-block: 0 1.75rem;
     }
     .vvs-editorial-hero__copy {
         display: contents;
-    }
-    .vvs-editorial-hero__copy > .vvs-editorial-label {
-        grid-row: 1;
     }
     .vvs-editorial-wordmark {
         grid-row: 2;
         max-width: 14ch;
         margin-top: 1rem;
-        font-size: clamp(2.8rem, 12vw, 4.4rem);
+        font-size: clamp(2.1rem, 9.5vw, 3.8rem);
     }
     .vvs-editorial-hero__visual {
-        grid-row: 3;
-        margin: 1.5rem -1.25rem 0;
+        grid-row: 1;
+        margin: 0 -1.25rem;
     }
     .vvs-editorial-hero__visual figcaption {
         width: calc(100% - 2.5rem);
@@ -924,22 +892,15 @@
         font-size: 0.68rem;
     }
     .vvs-editorial-hero__description {
-        grid-row: 4;
+        grid-row: 3;
         max-width: 45ch;
-        margin-top: 1.5rem;
+        margin-top: 0.75rem;
         font-size: 0.95rem;
     }
     .vvs-editorial-hero__actions {
-        grid-row: 5;
-        gap: 0.75rem 1.3rem;
-        margin-top: 1.5rem;
-    }
-    .vvs-editorial-hero__specs {
-        width: calc(100% - 2.5rem);
-        gap: 1rem;
-        min-height: 60px;
-        font-size: 0.56rem;
-        letter-spacing: normal;
+        grid-row: 4;
+        gap: 0.5rem 1rem;
+        margin-top: 1rem;
     }
     .vvs-identity #collection {
         padding-block: 3rem;
@@ -994,9 +955,6 @@
         animation: none;
         transition: none;
         scroll-behavior: auto;
-    }
-    .vvs-catalog-card__image:hover img {
-        transform: none;
     }
 }
 .vvs-storefront.vvs-identity

@@ -63,6 +63,7 @@ const formattedPrice = computed(() => {
         >
             <WatchCardVisual
                 v-if="displayImage"
+                class="vvs-catalog-card__photo"
                 :src="displayImage"
                 :alt="watch.name"
             />
@@ -76,10 +77,7 @@ const formattedPrice = computed(() => {
             />
         </Link>
         <div class="vvs-catalog-card__body">
-            <p class="vvs-editorial-label">Moissanite VVS</p>
-            <h3>
-                <Link :href="href">{{ watch.name }}</Link>
-            </h3>
+            <h3>{{ watch.name }}</h3>
             <p
                 v-if="watch.short_description"
                 class="vvs-catalog-card__description"

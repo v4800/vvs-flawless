@@ -11,10 +11,6 @@ const hero = page.props.landingCopy.hero;
     <section class="vvs-editorial-hero" aria-labelledby="vvs-hero-title">
         <div class="vvs-editorial-hero__layout">
             <div class="vvs-editorial-hero__copy">
-                <p class="vvs-editorial-label">
-                    VVS FLAWLESS <span aria-hidden="true">/</span>
-                    {{ page.props.landingCopy.brand_country }}
-                </p>
                 <h1 id="vvs-hero-title" class="vvs-editorial-wordmark">
                     {{ translations.hero.tagline }}
                 </h1>
@@ -44,7 +40,7 @@ const hero = page.props.landingCopy.hero;
                             /images/vvs-watch-hero-1024.webp 1024w,
                             /images/vvs-watch-hero.webp      1536w
                         "
-                        sizes="(min-width: 1024px) 58vw, 100vw"
+                        sizes="(min-width: 1520px) 864px, (min-width: 768px) 60vw, 100vw"
                         type="image/webp"
                     />
                     <img
@@ -61,14 +57,6 @@ const hero = page.props.landingCopy.hero;
                     <span>{{ hero.signature_material }}</span>
                 </figcaption>
             </figure>
-        </div>
-        <div class="vvs-editorial-hero__specs">
-            <span>{{ hero.badge_stone }}</span>
-            <span>{{ hero.color_title }}</span>
-            <span>{{ hero.markets_title }}</span>
-            <a href="#collection" :aria-label="translations.concept.cta">
-                <span aria-hidden="true">↓</span>
-            </a>
         </div>
     </section>
 </template>

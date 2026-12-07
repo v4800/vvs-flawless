@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
                 :aria-label="`${watch.name} — agrandir l’image`"
                 aria-live="polite"
                 aria-atomic="true"
-                class="relative aspect-[3/4] w-full max-w-full touch-pan-y self-start overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_50%_38%,rgba(251,191,36,0.12),rgba(12,10,8,0.96)_48%,#050505_80%)] select-none sm:rounded-3xl lg:max-h-none"
+                class="relative aspect-[4/5] w-full max-w-full touch-pan-y self-start overflow-hidden border border-white/10 bg-zinc-950 select-none"
                 @pointerdown="handlePointerDown"
                 @pointerup="handlePointerUp"
                 @pointercancel="handlePointerCancel"
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
                         translations.product.previous_image ??
                         'Image précédente'
                     "
-                    class="absolute top-1/2 left-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-2xl text-white backdrop-blur-sm transition hover:border-amber-300/40 hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:left-4"
+                    class="absolute top-1/2 left-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-2xl text-white transition hover:border-amber-300/40 hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:left-4"
                     @pointerdown.stop
                     @click.stop="moveToImage(activeIndex - 1, false)"
                 >
@@ -277,7 +277,7 @@ onBeforeUnmount(() => {
                     :aria-label="
                         translations.product.next_image ?? 'Image suivante'
                     "
-                    class="absolute top-1/2 right-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-2xl text-white backdrop-blur-sm transition hover:border-amber-300/40 hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:right-4"
+                    class="absolute top-1/2 right-3 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/65 text-2xl text-white transition hover:border-amber-300/40 hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:right-4"
                     @pointerdown.stop
                     @click.stop="moveToImage(activeIndex + 1, false)"
                 >
@@ -286,7 +286,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div
-                class="mt-3 flex min-w-0 items-center justify-between rounded-2xl border border-white/10 bg-black/75 px-4 py-3 sm:px-5 sm:py-4"
+                class="flex min-w-0 items-center justify-between border-b border-white/15 py-3"
             >
                 <div class="min-w-0">
                     <p
@@ -335,7 +335,7 @@ onBeforeUnmount(() => {
                 aria-controls="product-gallery-panel"
                 :tabindex="activeImage === image ? 0 : -1"
                 :class="[
-                    'aspect-square min-w-0 overflow-hidden rounded-xl border bg-[radial-gradient(circle_at_50%_38%,rgba(251,191,36,0.08),#090909_70%)] transition focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none',
+                    'aspect-square min-w-0 overflow-hidden border bg-zinc-950 transition focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none',
                     activeImage === image
                         ? 'border-amber-300/70 ring-1 ring-amber-300/30'
                         : 'border-white/10 hover:border-white/30',
