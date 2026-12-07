@@ -88,14 +88,9 @@ const formatPrice = (price) => {
         class="relative scroll-mt-24 px-5 py-20 sm:px-6 lg:px-10"
     >
         <div
-            aria-hidden="true"
-            class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[550px] w-[1200px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/[0.035] blur-[150px]"
-        ></div>
-
-        <div
-            class="mx-auto grid max-w-[1500px] gap-8 xl:grid-cols-[0.58fr_1.42fr] xl:gap-10"
+            class="mx-auto grid max-w-[1500px] gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-10"
         >
-            <div class="xl:sticky xl:top-28 xl:self-start">
+            <div class="lg:sticky lg:top-28 lg:self-start">
                 <p class="vvs-eyebrow">
                     {{ translations.product.your_selection }}
                 </p>
@@ -142,25 +137,6 @@ const formatPrice = (price) => {
                     </div>
                 </div>
 
-                <ReservationPriceSummary :price="selectedPrice" />
-
-                <div
-                    class="vvs-choice-card vvs-choice-card--featured mt-4 rounded-2xl border p-5"
-                >
-                    <p class="text-xs font-bold text-zinc-300">
-                        ◆
-                        {{
-                            deliveryOptions.find(
-                                (option) =>
-                                    option.value === form.delivery_method,
-                            )?.label
-                        }}
-                    </p>
-
-                    <p class="mt-2 text-xs leading-5 text-zinc-400">
-                        {{ translations.product.reception_note }}
-                    </p>
-                </div>
             </div>
 
             <form
@@ -168,29 +144,11 @@ const formatPrice = (price) => {
                 :aria-busy="form.processing"
                 @submit.prevent="emit('submit')"
             >
-                <div
-                    class="mb-6 flex items-center justify-between gap-5 border-b border-white/10 pb-5"
-                >
-                    <div>
-                        <p
-                            class="text-[9px] font-black tracking-[0.3em] text-zinc-400 uppercase"
-                        >
-                            {{ translations.product.reservation }}
-                        </p>
+                <h3 class="vvs-display-title mb-6 border-b border-white/15 pb-5 text-3xl">
+                    {{ translations.product.your_information }}
+                </h3>
 
-                        <h3 class="vvs-display-title mt-2 text-3xl">
-                            {{ translations.product.your_information }}
-                        </h3>
-                    </div>
-
-                    <div
-                        class="vvs-price rounded-full border border-amber-300/20 bg-amber-300/[0.04] px-4 py-2 text-xs font-black"
-                    >
-                        {{ localizedMovement }}
-                    </div>
-                </div>
-
-                <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                <div class="grid gap-5 md:grid-cols-2">
                     <div>
                         <label
                             for="reservation-customer-name"
@@ -494,30 +452,35 @@ const formatPrice = (price) => {
                         </p>
                     </div>
 
-                    <div class="md:col-span-2">
-                        <div
-                            class="flex h-full items-center justify-between gap-5 rounded-xl border border-white/10 bg-black/40 px-5 py-4"
-                        >
+                    <div class="vvs-reservation-review md:col-span-2">
+                        <p class="vvs-display-title text-2xl">
+                            {{ translations.product.your_selection }}
+                        </p>
+                        <dl class="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                             <div>
-                                <p
-                                    class="text-[9px] font-black tracking-[0.25em] text-zinc-400 uppercase"
-                                >
-                                    {{ translations.product.piece_amount }}
-                                </p>
-
-                                <p class="mt-2 text-sm text-zinc-400">
-                                    {{ translations.product.movement }}
-                                    {{ localizedMovement }}
-                                </p>
+                                <dt class="text-zinc-400">{{ watch.name }}</dt>
+                                <dd class="mt-1">{{ localizedMovement }}</dd>
                             </div>
-
-                            <p class="vvs-price text-3xl font-black">
-                                {{ formatPrice(selectedPrice) }}
-                            </p>
-                        </div>
+                            <div>
+                                <dt class="text-zinc-400">
+                                    {{ translations.product.reception_method }}
+                                </dt>
+                                <dd class="mt-1">
+                                    {{
+                                        deliveryOptions.find(
+                                            (option) => option.value === form.delivery_method,
+                                        )?.label
+                                    }}
+                                </dd>
+                            </div>
+                        </dl>
+                        <p class="mt-3 text-sm text-zinc-400">
+                            {{ translations.product.reception_note }}
+                        </p>
+                        <ReservationPriceSummary :price="selectedPrice" />
                     </div>
 
-                    <div class="md:col-span-2 xl:col-span-4">
+                    <div class="md:col-span-2">
                         <p
                             v-if="form.hasErrors"
                             role="alert"

@@ -12,7 +12,7 @@ const htmlLang = computed(() => page.props.locale.replace('_', '-'));
 
 <template>
     <div
-        class="self-center rounded-3xl border border-amber-300/20 bg-black/70 p-6 sm:p-9"
+        class="vvs-reservation-offer"
         :lang="htmlLang"
     >
         <p class="text-xs font-bold tracking-[0.3em] text-amber-300">

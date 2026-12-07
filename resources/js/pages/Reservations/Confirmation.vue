@@ -52,38 +52,33 @@ const formatPrice = (price) => {
     </Head>
 
     <main
-        class="vvs-confirmation-page vvs-storefront relative min-h-screen overflow-hidden px-5 pt-28 pb-14 text-white sm:px-6 sm:pt-32"
+        class="vvs-confirmation-page vvs-storefront vvs-identity relative min-h-screen overflow-hidden px-5 pt-28 pb-14 text-white sm:px-6 sm:pt-32"
     >
-        <!-- HALO -->
-        <div
-            class="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-amber-400/[0.06] blur-[140px]"
-        ></div>
-
         <div class="relative z-10 mx-auto max-w-5xl">
             <!-- CONFIRMATION -->
-            <div class="vvs-confirmation-intro mb-10 text-center">
-                <div
-                    class="vvs-confirmation-check mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/[0.08] text-2xl font-black text-amber-200"
-                >
-                    ✓
-                </div>
-
-                <p
-                    class="mt-6 text-[11px] font-black tracking-[0.35em] text-amber-300 uppercase"
-                >
-                    VVS FLAWLESS
-                </p>
-
+            <div class="vvs-confirmation-intro mb-6">
                 <h1 class="vvs-display-title mt-3 text-4xl sm:text-5xl">
                     {{ translations.confirmation.recorded }}
                 </h1>
 
                 <p
-                    class="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-400"
+                    class="mt-3 max-w-xl text-sm leading-6 text-zinc-400"
                 >
                     {{ translations.confirmation.intro }}
                 </p>
             </div>
+
+            <section class="vvs-confirmation-next mb-6 p-5 sm:p-6">
+                <h2 class="vvs-display-title text-2xl">
+                    {{ translations.confirmation.next_title }}
+                </h2>
+                <p class="mt-2 text-sm leading-6 text-zinc-400">
+                    {{ translations.confirmation.next_text }}
+                </p>
+                <p class="mt-3 text-xs text-zinc-400">
+                    {{ translations.confirmation.legal_note }}
+                </p>
+            </section>
 
             <!-- BON -->
             <section
@@ -294,23 +289,6 @@ const formatPrice = (price) => {
 
                         <p class="mt-3 text-sm leading-6 text-zinc-300">
                             {{ reservation.message }}
-                        </p>
-                    </div>
-
-                    <!-- SUITE -->
-                    <div
-                        class="mt-7 rounded-2xl border border-amber-300/20 bg-amber-300/[0.04] p-5"
-                    >
-                        <p class="font-bold text-amber-200">
-                            {{ translations.confirmation.next_title }}
-                        </p>
-
-                        <p class="mt-2 text-sm leading-6 text-zinc-400">
-                            {{ translations.confirmation.next_text }}
-                        </p>
-
-                        <p class="mt-3 text-xs text-zinc-600">
-                            {{ translations.confirmation.legal_note }}
                         </p>
                     </div>
 

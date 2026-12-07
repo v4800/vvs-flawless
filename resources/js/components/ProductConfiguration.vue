@@ -47,14 +47,9 @@ const formatPrice = (price) => {
 </script>
 
 <template>
-    <div class="w-full max-w-full min-w-0 lg:pt-5">
-        <div class="flex items-center gap-3">
-            <span aria-hidden="true" class="h-px w-8 bg-amber-300"></span>
-            <p class="vvs-eyebrow">VVS FLAWLESS</p>
-        </div>
-
+    <div class="vvs-reservation-offer w-full">
         <h1
-            class="vvs-watch-title mt-6 max-w-full text-[clamp(2rem,9.5vw,2.5rem)] leading-[1.08] break-words sm:max-w-2xl sm:text-6xl sm:leading-[1.02]"
+            class="vvs-watch-title max-w-full text-[clamp(2rem,9.5vw,2.5rem)] leading-[1.08] break-words sm:max-w-2xl sm:text-6xl sm:leading-[1.02]"
         >
             {{ watch.name }}
         </h1>
@@ -67,18 +62,7 @@ const formatPrice = (price) => {
             {{ translations.product.color }} D
         </p>
 
-        <p
-            class="mt-7 max-w-2xl text-base leading-7 break-words text-zinc-400 sm:leading-8"
-        >
-            {{ watch.description }}
-        </p>
-
-        <div
-            aria-hidden="true"
-            class="my-9 h-px bg-gradient-to-r from-white/10 via-white/5 to-transparent"
-        ></div>
-
-        <div>
+        <div class="mt-5 border-t border-white/15 pt-5">
             <div
                 class="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-5"
             >
@@ -203,5 +187,11 @@ const formatPrice = (price) => {
             }}</span>
             <span aria-hidden="true" class="shrink-0 text-xl"> ↓ </span>
         </a>
+
+        <p
+            class="mt-7 max-w-2xl text-base leading-7 break-words text-zinc-400 sm:leading-8"
+        >
+            {{ watch.description }}
+        </p>
     </div>
 </template>

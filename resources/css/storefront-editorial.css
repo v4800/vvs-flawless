@@ -4,11 +4,14 @@
     --vvs-editorial-champagne: #d5c5a9;
     --vvs-editorial-muted: #b7b1a7;
     --vvs-editorial-line: #393630;
+    --vvs-storefront-background: #24211e;
+    --vvs-storefront-panel: #2e2925;
+    --vvs-storefront-media: #181614;
     --vvs-ink: #171612;
     --vvs-ivory: #e9e2d6;
     --vvs-serif: 'Cormorant Garamond', Georgia, serif;
     --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    background: #0e0e0d;
+    background: var(--vvs-storefront-background);
     background-image: none;
     color: var(--vvs-editorial-paper);
     font-family: var(--font-display);
@@ -104,7 +107,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: #0e0e0d;
+    background: var(--vvs-storefront-background);
     border-bottom: 1px solid #34312b;
 }
 .vvs-site-header__inner {
@@ -182,7 +185,7 @@
     top: 100%;
     min-width: 150px;
     padding: 0.5rem;
-    background: #1b1a17;
+    background: var(--vvs-storefront-panel);
     border: 1px solid #635b4e;
 }
 .vvs-language-menu__options a {
@@ -228,7 +231,7 @@
     font-size: 0.95rem;
 }
 .vvs-editorial-hero {
-    background: #121210;
+    background: var(--vvs-storefront-background);
     overflow: hidden;
 }
 .vvs-editorial-hero__layout {
@@ -243,7 +246,7 @@
     flex-direction: column;
     justify-content: center;
     padding: clamp(2rem, 4vw, 5rem);
-    background: #1b1a17;
+    background: var(--vvs-storefront-panel);
 }
 .vvs-editorial-label span {
     padding-inline: 0.5rem;
@@ -337,7 +340,7 @@
     max-width: none;
     margin: 0;
     padding-block: 3.5rem;
-    background: #10100f;
+    background: var(--vvs-storefront-background);
     color: #f3eee5;
 }
 .vvs-collection-heading {
@@ -383,7 +386,7 @@
     .collection-toolbar-shell
     :is(input, select, button, [class*='bg-']) {
     border-radius: 0;
-    background: #10100f;
+    background: var(--vvs-storefront-background);
     color: #e7dfd1;
     box-shadow: none;
 }
@@ -435,10 +438,10 @@
     display: block;
     min-width: 0;
     overflow: hidden;
-    background: #11110f;
+    background: var(--vvs-storefront-media);
 }
 .vvs-catalog-card__image > div:first-child {
-    background: #11110f;
+    background: var(--vvs-storefront-media);
 }
 .vvs-catalog-card__image .vvs-catalog-card__photo {
     aspect-ratio: 4 / 5;
@@ -692,7 +695,7 @@
 }
 .vvs-identity footer {
     border-color: #393630;
-    background: #0b0b0a;
+    background: var(--vvs-storefront-background);
 }
 
 /* Product pages retain their form and price logic, in the same material palette. */
@@ -700,7 +703,7 @@
     padding-bottom: 3rem;
 }
 .vvs-product-page #product-gallery-panel {
-    background: #151512;
+    background: var(--vvs-storefront-media);
     border-radius: 0;
     border-color: #393630;
 }
@@ -761,7 +764,7 @@
     scroll-margin-top: 100px;
 }
 .vvs-product-page #reservation .vvs-form {
-    background: #171713;
+    background: var(--vvs-storefront-panel);
     border-radius: 0;
 }
 .vvs-product-page #reservation .vvs-choice-card {
@@ -785,7 +788,7 @@
     margin-top: 1.25rem;
     padding: 1.25rem;
     border: 1px solid #73654d;
-    background: #1d1b16;
+    background: var(--vvs-storefront-background);
 }
 .vvs-payment-summary dl {
     margin-top: 1rem;
@@ -965,10 +968,34 @@
     --tw-ring-color: rgb(213 197 169 / 0.5);
 }
 .vvs-product-page button[role='tab'] {
-    background: #171713;
+    background: var(--vvs-storefront-panel);
     border-radius: 0;
 }
 .vvs-identity .collection-toolbar-shell [role='alert'] {
     color: #842b25;
     border-color: #a86f67;
+}
+
+
+.vvs-identity .vvs-reservation-offer {
+    align-self: start;
+    min-width: 0;
+    padding-block: 1.25rem;
+    border-block-start: 1px solid #6c6255;
+}
+
+.vvs-identity .vvs-reservation-review {
+    border-block-start: 1px solid #6c6255;
+    padding-block-start: 1.25rem;
+}
+
+.vvs-identity.vvs-confirmation-page {
+    background: var(--vvs-storefront-background);
+}
+
+.vvs-confirmation-page.vvs-identity .vvs-confirmation-receipt,
+.vvs-confirmation-page.vvs-identity .vvs-confirmation-next {
+    border: 1px solid #6c6255;
+    border-radius: 0;
+    background: var(--vvs-storefront-panel);
 }
