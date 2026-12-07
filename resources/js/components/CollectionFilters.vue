@@ -342,26 +342,26 @@ const reset = () => {
                     class="flex min-w-0 flex-1"
                     @submit.prevent="apply()"
                 >
-                    <div class="vvs-catalog-search-shell relative w-full">
-                        <label for="catalog-search" class="sr-only">
+                    <div class="vvs-search-shell relative w-full">
+                        <label for="collection-search" class="sr-only">
                             {{ copy.search }}
                         </label>
 
                         <input
-                            id="catalog-search"
+                            id="collection-search"
                             v-model="form.q"
                             type="search"
                             name="q"
                             autocomplete="off"
                             :placeholder="copy.placeholder"
-                            class="vvs-catalog-search-input h-12 w-full rounded-[15px] px-5 pr-16 text-base text-white outline-none"
+                            class="vvs-search-input h-12 w-full rounded-[15px] px-5 pr-16 text-base text-white outline-none"
                         />
 
                         <button
                             type="submit"
                             :aria-label="copy.searchAction"
                             :disabled="loading"
-                            class="vvs-catalog-search-submit absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[11px] outline-none"
+                            class="vvs-search-submit absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[11px] outline-none"
                         >
                             <svg
                                 viewBox="0 0 24 24"
@@ -378,7 +378,7 @@ const reset = () => {
                     </div>
                 </form>
 
-                <div class="flex min-w-0 flex-wrap items-center gap-2 md:shrink-0">
+                <div class="flex min-w-0 items-center gap-2 md:shrink-0">
                     <div
                         class="flex h-12 min-w-0 flex-1 items-center rounded-xl border border-white/10 bg-[#0b0b0b] px-3 md:flex-none"
                     >
@@ -429,10 +429,10 @@ const reset = () => {
                         type="button"
                         :aria-label="copy.reset"
                         :disabled="loading"
-                        class="min-h-11 shrink-0 border border-white/15 px-3 text-xs font-medium text-zinc-300 hover:underline focus-visible:outline-2 focus-visible:outline-amber-300"
+                        class="flex h-12 min-h-11 w-12 min-w-11 items-center justify-center rounded-xl border border-white/10 bg-[#0b0b0b] text-xl text-zinc-500 transition hover:border-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-300"
                         @click="reset"
                     >
-                        {{ copy.reset }}
+                        ×
                     </button>
                 </div>
             </div>
