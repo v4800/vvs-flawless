@@ -14,9 +14,10 @@ return [
     ],
 
     'hero' => [
-        'tagline' => 'De bustdown-cultuur komt naar België 🇧🇪',
-        'description' => 'Uitzonderlijke horloges. Een unieke stijl. Gemaakt om te schitteren.',
-        'concept' => 'Ons concept',
+        'tagline' => 'Iced-out horloges met VVS-moissaniet, persoonlijk te bekijken.',
+        'description' => 'Bij een horloge kijk ik eerst naar de wijzerplaat, daarna naar de schittering als je je pols draait. Dat detail laat ik graag in het echt zien.',
+        'shop_collection' => 'Bekijk de horloges',
+        'concept' => 'Hoe reserveer je?',
 
         'view_3d' => 'Bekijk het horloge in 3D',
         'click_to_load' => 'Klik om te laden',
