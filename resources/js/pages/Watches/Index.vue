@@ -350,11 +350,15 @@ onBeforeUnmount(() => {
                             VVS<br />FLAWLESS
                         </h1>
 
-                        <p class="mt-6 max-w-xl text-xl leading-snug text-[#d3bc94] sm:text-2xl">
+                        <p
+                            class="mt-6 max-w-xl text-xl leading-snug text-[#d3bc94] sm:text-2xl"
+                        >
                             {{ translations.hero.tagline }}
                         </p>
 
-                        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <div
+                            class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+                        >
                             <a
                                 href="#collection"
                                 class="inline-flex min-h-11 items-center rounded-md bg-[#d3bc94] px-5 py-3 text-sm font-bold text-black hover:bg-[#e1cda8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -369,11 +373,15 @@ onBeforeUnmount(() => {
                             </a>
                         </div>
 
-                        <figure class="mt-8 max-w-md border-t border-white/15 pt-5">
+                        <figure
+                            class="mt-8 max-w-md border-t border-white/15 pt-5"
+                        >
                             <blockquote class="text-sm leading-6 text-zinc-300">
                                 {{ translations.hero.description }}
                             </blockquote>
-                            <figcaption class="mt-2 text-sm font-semibold text-[#d3bc94]">
+                            <figcaption
+                                class="mt-2 text-sm font-semibold text-[#d3bc94]"
+                            >
                                 Abou
                             </figcaption>
                         </figure>
@@ -383,7 +391,9 @@ onBeforeUnmount(() => {
                     <!-- MONTRE 3D -->
                     <!-- ================================================= -->
 
-                    <div class="relative isolate flex items-center justify-center">
+                    <div
+                        class="relative isolate flex items-center justify-center"
+                    >
                         <div
                             aria-hidden="true"
                             class="pointer-events-none absolute inset-[5%] -z-10 bg-[radial-gradient(ellipse_at_center,#d3bc9452_0%,#d3bc9422_36%,transparent_72%)]"
@@ -508,7 +518,6 @@ onBeforeUnmount(() => {
                                 {{ translations.hero.drag_360 }}
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
@@ -580,8 +589,6 @@ onBeforeUnmount(() => {
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"
                                 ></div>
-
-
 
                                 <img
                                     v-if="watch.image"
